@@ -17,10 +17,6 @@ export const CATEGORIAS = [
   { id: 'junino', nome: 'Temporada junina' },
 ];
 
-// exige: 'completa' => só sai em unidades com cozinha completa (chapa/forno)
-// sazonal: 'junino' => só aparece quando a temporada está ativa (controlada pela gerência)
-// indisponivelEm: unidades que não trabalham com o item
-// variacoes: receita regional (identidade local sem quebrar o padrão)
 export const PRODUTOS = [
   { id: 'tap-queijo', cat: 'tapiocas', nome: 'Tapioca de queijo coalho', preco: 14.9, desc: 'Goma fresca com queijo coalho tostado na chapa.', tags: ['vegetariano', 'sem glúten'] },
   { id: 'tap-carnesol', cat: 'tapiocas', nome: 'Tapioca de carne de sol com nata', preco: 22.9, desc: 'Carne de sol desfiada, nata e cebola roxa.', tags: ['sem glúten'], exige: 'completa' },
@@ -44,7 +40,6 @@ export const PRODUTOS = [
   { id: 'jun-milho', cat: 'junino', nome: 'Milho cozido na manteiga', preco: 8.0, desc: 'Espiga inteira.', tags: ['vegetariano', 'sem glúten'], sazonal: 'junino' },
 ];
 
-// Estoque inicial por unidade (quantidade em porções). Ausente = 30.
 export const ESTOQUE_INICIAL = {
   'ssa-pituba': { 'doc-rolo': 0, 'tap-frango': 4 },
   'sp-paulista': { 'doc-macaxeira': 2, 'beb-umbu': 0 },
@@ -58,7 +53,6 @@ export const PROMOCOES = [
   { id: 'p-junino', cupom: 'ARRAIA', titulo: 'Arraiá da Raízes: 15% nos juninos', desc: 'Durante a temporada junina, 15% de desconto nos itens juninos.', tipo: 'categoria', categoria: 'junino', valor: 15, regra: 'temporada-junina', canais: ['app', 'web', 'totem', 'balcao'] },
 ];
 
-// Programa de fidelidade: 1 ponto por real pago; níveis com desconto progressivo.
 export const NIVEIS = [
   { id: 'semente', nome: 'Semente', min: 0, desconto: 0 },
   { id: 'broto', nome: 'Broto', min: 200, desconto: 5 },
@@ -71,7 +65,6 @@ export const RECOMPENSAS = [
   { id: 'r-tapioca', nome: 'Tapioca de queijo coalho', pontos: 200, produto: 'tap-queijo' },
 ];
 
-// Finalidades de tratamento de dados (LGPD art. 7º e 8º): consentimento por finalidade.
 export const FINALIDADES = [
   { id: 'fidelidade', nome: 'Programa de fidelidade', desc: 'Guardar seu histórico de pedidos para somar pontos e liberar recompensas.', base: 'Consentimento (art. 7º, I)' },
   { id: 'marketing', nome: 'Ofertas por e-mail e notificação', desc: 'Receber promoções da rede. Você pode sair quando quiser.', base: 'Consentimento (art. 7º, I)' },
@@ -90,7 +83,6 @@ export const STATUS = {
 
 export const CANAIS = { app: 'Aplicativo', web: 'Site', totem: 'Totem', balcao: 'Balcão' };
 
-// Histórico agregado (mock) para o painel da matriz - já anonimizado, sem dado pessoal.
 export const HISTORICO_30D = {
   'rec-boavista': { pedidos: 4120, faturamento: 98340, ticket: 23.87, canais: { app: 38, totem: 27, balcao: 30, web: 5 } },
   'car-centro': { pedidos: 2210, faturamento: 46890, ticket: 21.22, canais: { app: 22, totem: 18, balcao: 57, web: 3 } },

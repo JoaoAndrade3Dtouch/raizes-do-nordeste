@@ -1,5 +1,3 @@
-// Gera as evidências (prints) do protótipo com Chrome headless via DevTools Protocol.
-// Uso: node tests/capturar-telas.mjs http://localhost:5180 docs/img
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,7 +18,7 @@ for (let i = 0; i < 40; i++) {
     const alvos = await (await fetch('http://127.0.0.1:9334/json')).json();
     const pag = alvos.find((a) => a.type === 'page');
     if (pag) { ws = new WebSocket(pag.webSocketDebuggerUrl); break; }
-  } catch { /* ainda subindo */ }
+  } catch { }
   await espera(250);
 }
 await new Promise((r) => ws.addEventListener('open', r));
@@ -59,7 +57,6 @@ await cdp('Page.navigate', { url: BASE + '/#/' }); await espera(1800);
 await js('localStorage.clear(); location.reload()'); await espera(1800);
 await foto('13-desktop-canais');
 
-// ---------------- APP (mobile 390x844)
 await tela(390, 844, true);
 await ir('#/unidades'); await foto('01-mobile-unidades-cookies');
 await clica('[data-valor=essenciais]'); await clica('[data-id="rec-boavista"]'); await espera(500);
@@ -91,11 +88,9 @@ await js(`const f=document.querySelector('[data-form=cadastro]'); f.nome.value='
 await js('window.scrollTo(0,0)'); await foto('10-mobile-cadastro-erros', true);
 await ir('#/politica'); await foto('10b-mobile-politica', true);
 
-// ---------------- WEB (desktop)
 await tela(1366, 820);
 await ir('#/cardapio'); await foto('14-desktop-cardapio');
 
-// ---------------- TOTEM (1280x800)
 await tela(1280, 800);
 await ir('#/totem'); await foto('15-totem-inicio');
 await clica('[data-acao=totem-comecar]'); await espera(300);
@@ -108,7 +103,6 @@ await clica('[data-acao=totem-pagar][data-m=credito]'); await espera(300); await
 await clica('[data-acao=totem-resultado][data-c=aprovar]'); await espera(2800); await foto('18-totem-senha');
 await clica('[data-acao=totem-recomecar]');
 
-// ---------------- EQUIPE
 await tela(1366, 820);
 await ir('#/cozinha'); await foto('19-cozinha');
 await ir('#/balcao');

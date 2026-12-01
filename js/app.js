@@ -1,4 +1,3 @@
-// rotas e telas do cliente (app e site)
 import * as S from './store.js';
 import { UNIDADES, CATEGORIAS, PROMOCOES, NIVEIS, RECOMPENSAS, FINALIDADES, STATUS, CANAIS } from './data.js';
 import { cardapio, unidade, produto, brl, totais, aplicarCupom, nivelPorPontos, proximoNivel, validar, mascararTelefone } from './domain.js';
@@ -11,7 +10,6 @@ const app = document.getElementById('app');
 const canalCliente = () => (matchMedia('(min-width: 960px)').matches ? 'web' : 'app');
 export const ctxCardapio = () => { const e = S.get(); return { junino: e.junino, estoque: e.estoque, desativados: e.desativados }; };
 
-// layout
 function layout(conteudo, ativo = '') {
   const e = S.get();
   const u = unidade(e.unidadeId);
@@ -56,7 +54,6 @@ function bannerCookies() {
 
 const cab = (titulo, voltar) => `<div class="cabecalho-pag">${voltar ? `<a class="voltar" href="${voltar}" aria-label="Voltar">‹</a>` : ''}<h1 style="margin:0">${titulo}</h1></div>`;
 
-// vitrine de canais
 function vHub() {
   document.body.className = '';
   const canais = [
@@ -83,7 +80,6 @@ function vHub() {
   </main>`;
 }
 
-// unidades
 function vUnidades() {
   const e = S.get();
   return layout(`
@@ -98,7 +94,6 @@ function vUnidades() {
     </div>`, 'cardapio');
 }
 
-// cardápio
 function vCardapio() {
   const e = S.get();
   if (!e.unidadeId) { location.hash = '#/unidades'; return ''; }
@@ -165,7 +160,6 @@ function modalProduto(id) {
   });
 }
 
-// sacola e checkout
 let checkout = { cupom: null, cupomTexto: '', recompensa: null, pagamento: 'pix', erroCupom: '' };
 
 function contextoCupom() {
@@ -265,8 +259,7 @@ function vCheckout() {
     </form>`);
 }
 
-// pagamento (provedor externo)
-let pagUI = {}; // por pedido: { fase, cenario, msg }
+let pagUI = {};
 
 function vPagamento(id) {
   const p = S.pedido(id);
@@ -335,7 +328,6 @@ async function conciliar(id) {
   pagUI[id].fase = 'sem-confirmacao'; render();
 }
 
-// acompanhamento
 function vPedido(id) {
   const p = S.pedido(id);
   if (!p) return layout('<p>Pedido não encontrado.</p>');
@@ -385,7 +377,6 @@ function vPedidos() {
       : '<div class="caixa nevoa"><p>Você ainda não fez pedidos.</p><a class="btn" href="#/cardapio">Ver o cardápio</a></div>'}`, 'pedidos');
 }
 
-// fidelidade e promoções
 function vFidelidade() {
   const usuario = S.usuarioAtual();
   if (!usuario) return layout(`${cab('Programa Raízes')}<div class="caixa nevoa"><p>A cada R$ 1 pago você ganha 1 ponto. Troque pontos por café, bolo e tapioca, e suba de nível para ganhar desconto em todo pedido.</p><a class="btn" href="#/cadastro">Criar conta</a> <a class="btn sec" href="#/entrar?volta=fidelidade">Entrar</a></div>${tabelaNiveis()}`, 'fidelidade');
@@ -427,7 +418,6 @@ function vPromocoes() {
     ${ocultas ? `<p class="aviso-lgpd" style="margin-top:18px"><strong>Há ofertas personalizadas disponíveis.</strong> Elas usam sua data de nascimento e frequência de pedidos, e só aparecem se você autorizar. <a href="#/privacidade">Decidir na Central de privacidade</a></p>` : ''}`, 'promocoes');
 }
 
-// conta, cadastro, login
 function vEntrar(params) {
   return layout(`
     ${cab('Entrar')}
@@ -479,7 +469,6 @@ function vConta() {
     <button class="btn sec" style="margin-top:18px" data-acao="sair">Sair da conta</button>`, 'conta');
 }
 
-// LGPD
 function vPrivacidade() {
   const usuario = S.usuarioAtual();
   const e = S.get();
@@ -531,7 +520,6 @@ function vPolitica() {
     </article>`, 'conta');
 }
 
-// roteador
 const rotas = [
   [/^#?\/?$/, vHub],
   [/^#\/unidades$/, vUnidades],
@@ -576,7 +564,6 @@ export const go = (hash) => { if (location.hash === hash) render(); else locatio
 window.addEventListener('hashchange', render);
 S.assinar((_, info) => { if (info?.externo && rotaViva) render(); });
 
-// ações (delegação de eventos)
 const acoes = {
   'cookies': (el) => { S.atualizar((e) => { e.cookies = { essenciais: true, analiticos: el.dataset.valor === 'todos', quando: new Date().toISOString() }; }); toast(el.dataset.valor === 'todos' ? 'Medição de uso permitida' : 'Só armazenamento essencial'); render(); },
   'rever-cookies': () => { S.atualizar((e) => { e.cookies = null; }); render(); },
@@ -637,7 +624,6 @@ document.addEventListener('input', (ev) => {
   if (ev.target.dataset.mascara === 'tel') ev.target.value = mascararTelefone(ev.target.value);
 });
 
-// formulários
 const forms = {
   async cupom(f) {
     const e = S.get();
@@ -679,7 +665,7 @@ const forms = {
     if (!termos && !primeiroErro) primeiroErro = f.termos;
     if (primeiroErro) { primeiroErro.focus(); return; }
     const consentimentos = Object.fromEntries(FINALIDADES.map((x) => [x.id, f['c-' + x.id].checked]));
-    if (v.nascimento && !consentimentos.perfil) v.nascimento = ''; // minimização: sem autorização, não guardamos
+    if (v.nascimento && !consentimentos.perfil) v.nascimento = '';
     const r = await S.cadastrar({ ...v, consentimentos });
     if (!r.ok) { f.querySelector('#erro-cadastro').textContent = r.erro; return; }
     toast('Conta criada');
@@ -701,5 +687,4 @@ document.addEventListener('submit', (ev) => {
   if (fn) { ev.preventDefault(); fn(f); }
 });
 
-// início
 S.semear().then(render);

@@ -1,4 +1,3 @@
-// funcoes de tela usadas em todo lugar
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function toast(msg, tipo = '') {
@@ -33,9 +32,7 @@ export const tempoDesde = (iso) => {
 export const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
-// Ilustrações por categoria (formas simples, inspiradas em xilogravura).
 const CORES = { tapiocas: '#F2B705', cuscuz: '#1F2F6B', combos: '#2C6E49', doces: '#C2371E', bebidas: '#2D4391', junino: '#F2B705' };
-// Produtos com foto em img/<id>.jpg; os demais usam a ilustração da categoria.
 const COM_FOTO = new Set(['tap-queijo', 'tap-carnesol', 'tap-coco', 'tap-frango', 'cus-ovo', 'cus-charque', 'cus-queijo', 'cmb-sertanejo', 'cmb-rapido', 'doc-macaxeira', 'doc-rolo', 'doc-pemoleque', 'beb-cafe', 'beb-cafeleite', 'beb-caja', 'beb-umbu', 'beb-cana', 'jun-canjica', 'jun-pamonha', 'jun-milho']);
 export function arte(cat, classe = 'arte', produtoId = null) {
   if (produtoId && COM_FOTO.has(produtoId)) return `<img class="${classe} foto" src="img/${produtoId}.jpg" alt="" loading="lazy" decoding="async">`;

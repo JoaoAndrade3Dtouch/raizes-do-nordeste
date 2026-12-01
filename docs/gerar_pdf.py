@@ -1,9 +1,5 @@
-# Gera o PDF final (ABNT) a partir de docs/documento.html.
-# Uso: python docs/gerar_pdf.py --site URL --repo URL
-# Passo 1 imprime com Chrome headless; passo 2 descobre a página de cada seção e preenche o sumário;
-# passo 3 imprime de novo e numera as páginas (capa não numerada; contagem a partir da folha de rosto).
 import argparse, html, os, re, subprocess, sys
-import fitz  # PyMuPDF
+import fitz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"

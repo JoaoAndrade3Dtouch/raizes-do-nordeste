@@ -1,4 +1,3 @@
-// totem de autoatendimento
 import * as S from './store.js';
 import { CATEGORIAS } from './data.js';
 import { cardapio, unidade, produto, brl, totais, aplicarCupom } from './domain.js';
@@ -10,7 +9,6 @@ const UNIDADE_TOTEM = () => new URLSearchParams(location.hash.split('?')[1] || '
 let sessao = novaSessao();
 function novaSessao() { return { itens: [], cliente: null, cat: 'tapiocas', cupom: null, fase: 'escolha', metodo: null, pedidoId: null }; }
 
-// inatividade: 60 s de aviso, limpa aos 90 s (protege dados de quem saiu sem terminar)
 let ultimoToque = Date.now();
 let timer = null;
 function vigiar() {
@@ -127,7 +125,6 @@ function vSenha(id) {
     <p class="suave" style="margin-top:14px">Esta tela volta ao início em 20 segundos.</p></div>`);
 }
 
-// ações
 async function pagarTotem(cenario) {
   const p = S.pedido(sessao.pedidoId);
   sessao.fase = 'processando'; render();

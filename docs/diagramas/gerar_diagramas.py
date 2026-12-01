@@ -1,5 +1,3 @@
-# Gera os diagramas do projeto em SVG (casos de uso, jornada, estados, sequência e wireframes).
-# Uso: python docs/diagramas/gerar_diagramas.py
 import math, os
 from xml.sax.saxutils import escape
 
@@ -38,7 +36,6 @@ def borda_elipse(cx, cy, rx, ry, tx, ty):
     return cx + rx * math.cos(a), cy + ry * math.sin(a)
 
 
-# =====================================================================  CASOS DE USO
 def casos_de_uso():
     s = SVG(1280, 1060)
     s.add(f'<rect x="250" y="40" width="790" height="1000" rx="14" fill="#F7F8FC" stroke="{ANIL}" stroke-width="2"/>')
@@ -128,13 +125,11 @@ def casos_de_uso():
     for a, (x, y) in atores.items():
         nomes = {"Cliente": "Cliente\n(app, site, totem)", "Atendente": "Atendente", "Pagamento": "Sistema de\nPagamento", "Cozinha": "Cozinha", "Gerente": "Gerente /\nAdministrador"}
         ator(x, y, nomes[a], a == "Pagamento")
-    # generalização: Gerente herda permissões do Atendente
     s.add(f'<path d="M1150 860 C 1100 1010, 300 1050, 140 905" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#aberta)"/>')
     s.texto(700, 1048, "Gerente também executa os casos do Atendente (generalização de ator)", 11, cor=CINZA, estilo="italic")
     s.salvar("casos-de-uso.svg")
 
 
-# =====================================================================  JORNADA DO USUÁRIO
 def jornada():
     s = SVG(1700, 900)
     faixas = [("1. Primeiro contato", 0), ("2. Cardápio da unidade", 1), ("3. Sacola e identificação", 2),
@@ -248,7 +243,6 @@ def jornada():
     seta("pronto", "d", "balcao", "e")
     seta("balcao", "b", "entregue", "c")
     seta("entregue", "b", "fim", "c")
-    # legenda
     y = 820
     for i, (cor, borda_, rot) in enumerate([("#DCE4F7", ANIL, "Tela / ação do cliente"), ("#EEF6F1", VERDE, "Ponto de LGPD"), ("#fff", "#0E7C66", "Sistema externo"), ("#FBEDEA", URUCUM, "Tratamento de falha"), ("#fff", VERDE, "Estado do pedido")]):
         x = 14 + i * 0
@@ -258,7 +252,6 @@ def jornada():
     s.salvar("jornada-usuario.svg")
 
 
-# =====================================================================  ESTADOS DO PEDIDO
 def estados():
     s = SVG(1100, 420)
     est = {"AG": (170, 120, "AGUARDANDO_\nPAGAMENTO"), "RE": (420, 120, "RECEBIDO"), "PR": (630, 120, "EM_PREPARO"),
@@ -288,7 +281,6 @@ def estados():
     s.salvar("estados-pedido.svg")
 
 
-# =====================================================================  SEQUÊNCIA DO PAGAMENTO
 def sequencia():
     s = SVG(1180, 760)
     parts = [("Cliente", 90), ("Front-end\n(app/site/totem)", 320), ("API de Pedidos\n(back-end)", 570), ("Provedor de\nPagamento", 820), ("Cozinha (KDS)", 1060)]
@@ -330,7 +322,6 @@ def sequencia():
     s.salvar("sequencia-pagamento.svg")
 
 
-# =====================================================================  WIREFRAMES (baixa fidelidade)
 def wf_base(s, x, y, w, h, titulo):
     s.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="#444" stroke-width="2"/>')
     s.texto(x + w / 2, y - 14, titulo, 13, "bold", "#333")
@@ -419,7 +410,6 @@ def wireframes_mobile():
 
 def wireframes_desktop():
     s = SVG(1290, 980)
-    # site desktop
     x, y = 30, 50
     wf_base(s, x, y, 600, 400, "Site (desktop) - Cardápio")
     bx(s, x + 10, y + 10, 580, 40, "", "#ddd")
@@ -439,7 +429,6 @@ def wireframes_desktop():
             s.texto(xx + 8, yy + 100, "R$ 00,00", 10, "bold", anc="start")
     bx(s, x + 20, y + 384 - 10, 560, 16, "", "#f4f4f4")
 
-    # totem
     x, y = 660, 50
     wf_base(s, x, y, 600, 400, "Totem (tela grande, toque)")
     bx(s, x + 10, y + 10, 580, 46, "", "#ddd")
@@ -459,7 +448,6 @@ def wireframes_desktop():
     bx(s, x + 420, y + 344, 160, 38, "Revisar pedido", "#bbb", tam=12, r=19)
     s.texto(x + 300, y + 306, "inatividade de 60 s → aviso; 90 s → tela limpa (LGPD)", 10, cor="#666", estilo="italic")
 
-    # cozinha
     x, y = 30, 520
     wf_base(s, x, y, 600, 420, "Cozinha (KDS) - fila por unidade")
     bx(s, x + 10, y + 10, 580, 36, "", "#ddd")
@@ -478,7 +466,6 @@ def wireframes_desktop():
             if c_ < 2:
                 bx(s, xx + 18, yy + 92, 146, 28, "Começar preparo" if c_ == 0 else "Marcar pronto", "#bbb", tam=10, r=14)
 
-    # gerência
     x, y = 660, 520
     wf_base(s, x, y, 600, 420, "Gerência / Matriz")
     bx(s, x + 10, y + 10, 580, 36, "", "#ddd")
@@ -550,7 +537,6 @@ if __name__ == "__main__":
     casos_de_uso()
     jornada()
     estados()
-    # sequencia()  (fora do documento)
     wireframes_mobile()
     wireframes_desktop()
     wireframes_lgpd()

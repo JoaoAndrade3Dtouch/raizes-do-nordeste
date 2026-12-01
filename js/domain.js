@@ -1,4 +1,3 @@
-// regras de negocio (testes em tests/tests.html)
 import { PRODUTOS, UNIDADES, PROMOCOES, NIVEIS, RECOMPENSAS } from './data.js';
 
 export const arred = (v) => Math.round(v * 100) / 100;
@@ -11,7 +10,6 @@ export function precoNaUnidade(p, u) {
   return arred(p.preco * (u?.fatorPreco ?? 1));
 }
 
-// Situação de um produto numa unidade: disponível ou o motivo exato de não estar.
 export function situacao(p, u, ctx) {
   if (p.sazonal === 'junino' && !ctx.junino) return { ok: false, motivo: 'Volta na temporada junina' };
   if (p.indisponivelEm?.includes(u.id)) return { ok: false, motivo: 'Não servido nesta unidade' };
@@ -38,7 +36,6 @@ export function proximoNivel(pontosAcumulados) {
   return NIVEIS.find((n) => n.min > pontosAcumulados) || null;
 }
 
-// Valida cupom e devolve o desconto. ctx: { canal, usuario, pedidosPagos, junino, consentimentos }
 export function aplicarCupom(codigo, itens, unidadeId, ctx) {
   const cod = (codigo || '').trim().toUpperCase();
   if (!cod) return { ok: false, erro: 'Digite o código do cupom.' };
@@ -82,7 +79,6 @@ export function subtotal(itens, unidadeId) {
   return arred(itens.reduce((s, i) => s + precoNaUnidade(produto(i.produtoId), u) * i.qtd, 0));
 }
 
-// Total do pedido: subtotal − cupom − desconto do nível − recompensa. Nunca negativo.
 export function totais(itens, unidadeId, { cupom = null, nivel = null, recompensa = null } = {}) {
   const sub = subtotal(itens, unidadeId);
   const dCupom = cupom?.desconto || 0;
@@ -97,7 +93,6 @@ export function totais(itens, unidadeId, { cupom = null, nivel = null, recompens
   return { subtotal: sub, dCupom, dNivel, dRecompensa, total, pontos: Math.floor(total) };
 }
 
-// validações de formulário
 export const validar = {
   nome(v) { return v && v.trim().split(/\s+/).length >= 2 && v.trim().length >= 5 ? null : 'Informe nome e sobrenome.'; },
   email(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v || '') ? null : 'Informe um e-mail válido, como nome@exemplo.com.'; },
@@ -111,7 +106,7 @@ export const validar = {
     return d.length === 10 || d.length === 11 ? null : 'Informe o celular com DDD, como (81) 99999-0000.';
   },
   nascimento(v, hoje = new Date()) {
-    if (!v) return null; // opcional (minimização de dados)
+    if (!v) return null;
     const d = new Date(v + 'T12:00:00');
     if (isNaN(d)) return 'Data inválida.';
     const idade = (hoje - d) / (365.25 * 864e5);
@@ -130,7 +125,6 @@ export function mascararTelefone(v) {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
-// Mostra só o necessário para a equipe identificar o cliente (minimização).
 export function mascararPessoa(nome = '', telefone = '') {
   const primeiro = nome.trim().split(/\s+/)[0] || 'Cliente';
   const d = telefone.replace(/\D/g, '');
@@ -142,7 +136,6 @@ export async function hashSenha(senha) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Máquina de estados do pedido: só permite transições válidas.
 export const TRANSICOES = {
   AGUARDANDO_PAGAMENTO: ['RECEBIDO', 'PAGAMENTO_RECUSADO', 'CANCELADO'],
   PAGAMENTO_RECUSADO: ['AGUARDANDO_PAGAMENTO', 'CANCELADO'],

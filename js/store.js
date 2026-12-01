@@ -1,5 +1,3 @@
-// estado do app salvo no localStorage (faz o papel do back-end no prototipo)
-// o evento storage atualiza as outras abas abertas
 import { ESTOQUE_INICIAL, PRODUTOS, UNIDADES } from './data.js';
 import { hashSenha, podeTransitar, totais, nivelPorPontos, produto } from './domain.js';
 
@@ -15,8 +13,8 @@ function estadoInicial() {
   return {
     versao: 1,
     usuarios: [],
-    sessao: null, // { usuarioId }
-    cookies: null, // { essenciais: true, analiticos: bool, data }
+    sessao: null,
+    cookies: null,
     unidadeId: null,
     sacola: { unidadeId: null, itens: [] },
     pedidos: [],
@@ -34,12 +32,12 @@ function carregar() {
   try {
     const bruto = localStorage.getItem(CHAVE);
     if (bruto) return JSON.parse(bruto);
-  } catch (e) { /* armazenamento bloqueado: segue em memória */ }
+  } catch (e) { }
   return estadoInicial();
 }
 
 function salvar() {
-  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* sem persistência */ }
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { }
   ouvintes.forEach((fn) => fn(estado));
 }
 
@@ -54,13 +52,11 @@ export function resetar() { estado = estadoInicial(); salvar(); semear(); }
 
 const uid = (p) => p + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
 
-// auditoria (operações sensíveis e acesso a dados pessoais)
 export function auditar(acao, detalhe, ator = 'sistema') {
   estado.auditoria.unshift({ id: uid('aud'), quando: new Date().toISOString(), acao, detalhe, ator });
   estado.auditoria = estado.auditoria.slice(0, 300);
 }
 
-// usuários
 export function usuarioAtual() {
   return estado.usuarios.find((u) => u.id === estado.sessao?.usuarioId) || null;
 }
@@ -119,7 +115,6 @@ export function exportarDados() {
   return { geradoEm: new Date().toISOString(), titular: dados, pedidos: estado.pedidos.filter((p) => p.clienteId === u.id) };
 }
 
-// Exclusão: apaga dados pessoais e anonimiza pedidos (mantidos só para obrigação fiscal, sem identificação).
 export function excluirConta() {
   const u = usuarioAtual(); if (!u) return;
   estado.pedidos.forEach((p) => { if (p.clienteId === u.id) { p.clienteId = null; p.clienteRotulo = 'Cliente anonimizado'; } });
@@ -129,7 +124,6 @@ export function excluirConta() {
   salvar();
 }
 
-// sacola
 export function definirUnidade(id) {
   if (estado.sacola.itens.length && estado.sacola.unidadeId && estado.sacola.unidadeId !== id) {
     estado.sacola = { unidadeId: id, itens: [] };
@@ -158,7 +152,6 @@ export function alterarQtd(idx, delta) {
 
 export function limparSacola() { estado.sacola.itens = []; salvar(); }
 
-// pedidos
 export function criarPedido({ canal, unidadeId, itens, cupom, recompensa, pagamento, nomeRetirada, clienteId = usuarioAtual()?.id || null }) {
   const u = estado.usuarios.find((x) => x.id === clienteId);
   const nivel = u && u.consentimentos?.fidelidade ? nivelPorPontos(u.pontosAcumulados) : null;
@@ -206,7 +199,6 @@ function devolverEstoque(p) {
   p.itens.forEach((i) => { estado.estoque[p.unidadeId][i.produtoId] += i.qtd; });
 }
 
-// Registro do retorno do provedor de pagamento (callback/webhook simulado).
 export function registrarPagamento(id, resultado) {
   const p = pedido(id); if (!p) return;
   p.pagamento.tentativas.push({ ...resultado, quando: new Date().toISOString() });
@@ -236,7 +228,6 @@ export function tentarNovamente(id, metodo) {
   salvar();
 }
 
-// gestão
 export function alternarProduto(unidadeId, produtoId, ator) {
   const lista = estado.desativados[unidadeId] = estado.desativados[unidadeId] || [];
   const i = lista.indexOf(produtoId);
@@ -258,7 +249,6 @@ export function definirJunino(ativo, ator) {
   salvar();
 }
 
-// dados de demonstração
 export async function semear() {
   if (estado.usuarios.length) return;
   const agora = new Date().toISOString();

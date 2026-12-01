@@ -1,4 +1,3 @@
-// telas da equipe: balcao, cozinha e gerencia
 import * as S from './store.js';
 import { UNIDADES, PRODUTOS, CATEGORIAS, STATUS, CANAIS, HISTORICO_30D, TOP_PRODUTOS_30D, PROMOCOES, FINALIDADES } from './data.js';
 import { cardapio, unidade, produto, brl, totais, aplicarCupom, mascararPessoa } from './domain.js';
@@ -31,7 +30,6 @@ document.addEventListener('change', (ev) => {
   if (ev.target.dataset.acaoChange === 'equipe-unidade') { localStorage.setItem('equipe:unidade', ev.target.value); render(); }
 });
 
-// cozinha
 function vCozinha() {
   let uid = unidadeEquipe(); if (uid === 'todas') uid = 'rec-boavista';
   const peds = S.get().pedidos.filter((p) => p.unidadeId === uid && ['RECEBIDO', 'EM_PREPARO', 'PRONTO'].includes(p.status));
@@ -54,7 +52,6 @@ function vCozinha() {
     <div class="kds">${col('RECEBIDO', 'Novos', 'Começar preparo', 'EM_PREPARO')}${col('EM_PREPARO', 'Em preparo', 'Marcar como pronto', 'PRONTO')}${col('PRONTO', 'Prontos', '', '')}</div>`);
 }
 
-// balcão
 let balcao = { itens: [], nome: '', cliente: null, aba: 'novo', cat: 'tapiocas' };
 
 function vBalcao() {
@@ -124,7 +121,6 @@ function motivoCancelamento(id) {
   });
 }
 
-// gerência / matriz
 let gerAba = 'vendas';
 function vGerente() {
   const uid = unidadeEquipe();
@@ -189,7 +185,6 @@ document.addEventListener('change', (ev) => {
   if (el.dataset.estoque) { S.ajustarEstoque(el.dataset.unid, el.dataset.estoque, Number(el.value), 'gerente.demo'); toast('Estoque atualizado'); render(); }
 });
 
-// ações e formulários
 window.__acoesExtras = {
   ...window.__acoesExtras,
   'kds': (el) => { S.mudarStatus(el.dataset.id, el.dataset.para, 'cozinha.demo'); render(); },
