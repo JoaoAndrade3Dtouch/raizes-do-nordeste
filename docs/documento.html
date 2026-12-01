@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>5002822_Projeto_Front_End</title>
+<style>
+  @page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+  p { text-align: justify; text-indent: 1.25cm; margin: 0 0 6pt; orphans: 3; widows: 3; }
+  p.sem { text-indent: 0; }
+  h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 0 0 18pt; break-after: avoid; page-break-before: always; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: normal; font-style: italic; margin: 14pt 0 6pt; break-after: avoid; }
+  .centro { text-align: center; text-indent: 0; }
+  .pagina { page-break-after: always; min-height: 24.5cm; position: relative; }
+  .capa { display: flex; flex-direction: column; justify-content: space-between; text-align: center; height: 24.6cm; font-weight: bold; text-transform: uppercase; }
+  .capa p, .rosto p { text-align: center; text-indent: 0; }
+  .rosto { display: flex; flex-direction: column; justify-content: space-between; height: 24.6cm; text-align: center; }
+  .natureza { margin-left: 8cm; text-align: justify !important; font-size: 10pt; line-height: 1.2; }
+  .resumo p { text-indent: 0; }
+  figure { margin: 10pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 10pt; line-height: 1.2; margin-bottom: 4pt; text-align: center; }
+  .fonte { font-size: 10pt; line-height: 1.2; text-align: center; margin-top: 3pt; }
+  figure img { max-width: 100%; border: 0.5pt solid #bbb; }
+  figure.celular img { max-height: 14cm; width: auto; }
+  .lado { display: flex; gap: 10pt; justify-content: center; align-items: flex-start; }
+  .lado > div { flex: 1; text-align: center; }
+  .lado img { max-height: 11.5cm; max-width: 100%; border: 0.5pt solid #bbb; }
+  .lado small { display: block; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.25; margin: 4pt 0 10pt; }
+  caption { font-size: 10pt; margin-bottom: 4pt; caption-side: top; }
+  th, td { border: 0.5pt solid #000; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+  th { background: #E8E8E8; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  ul, ol { margin: 0 0 8pt 1.25cm; padding: 0; text-align: justify; }
+  li { margin-bottom: 2pt; }
+  .sumario { list-style: none; margin: 0; padding: 0; }
+  .sumario li { display: flex; align-items: baseline; margin: 0 0 4pt; }
+  .sumario li .t { white-space: nowrap; }
+  .sumario li .p { flex: 1; border-bottom: 1pt dotted #000; margin: 0 4pt; transform: translateY(-3pt); }
+  .sumario li.n1 { font-weight: bold; text-transform: uppercase; }
+  .sumario li.n2 { padding-left: 0.6cm; }
+  .ref p { text-indent: 0; text-align: left; margin-bottom: 10pt; line-height: 1.0; }
+  .caixa { border: 0.5pt solid #000; padding: 6pt 8pt; margin: 6pt 0 10pt; font-size: 11pt; }
+  .caixa p { text-indent: 0; }
+  code { font-family: Consolas, monospace; font-size: 10pt; }
+  .uc td:first-child { width: 22%; font-weight: bold; }
+  a { color: #000; }
+  .marcador { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ================= CAPA ================= -->
+<section class="pagina capa">
+  <div>
+    <p>Centro Universitário Internacional UNINTER</p>
+    <p>Escola Superior Politécnica</p>
+    <p>CST Análise e Desenvolvimento de Sistemas – Distância</p>
+  </div>
+  <div>
+    <p>João Victor Ferreira Andrade</p>
+    <p style="font-weight:normal">RU: 5002822</p>
+  </div>
+  <div>
+    <p style="font-size:14pt">Raízes do Nordeste: plataforma front-end multicanal de pedidos, fidelização e pagamento para uma rede de lanchonetes</p>
+    <p style="font-weight:normal;text-transform:none">Projeto Multidisciplinar – Trilha Front-End</p>
+  </div>
+  <div>
+    <p>{{CIDADE}}</p>
+    <p>2026</p>
+  </div>
+</section>
+
+<!-- ================= FOLHA DE ROSTO ================= -->
+<section class="pagina rosto">
+  <div>
+    <p style="font-weight:bold;text-transform:uppercase">João Victor Ferreira Andrade</p>
+    <p>RU: 5002822</p>
+  </div>
+  <div>
+    <p style="font-weight:bold;text-transform:uppercase">Raízes do Nordeste: plataforma front-end multicanal de pedidos, fidelização e pagamento para uma rede de lanchonetes</p>
+  </div>
+  <div>
+    <p class="natureza">Trabalho apresentado à disciplina de Projeto Multidisciplinar do curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas, na modalidade a distância, do Centro Universitário Internacional UNINTER, como requisito parcial de avaliação (Trilha Front-End).</p>
+    <p class="natureza" style="margin-top:12pt">Polo de apoio: {{POLO}}<br>Semestre: {{SEMESTRE}}<br>Professores:<br>Prof. Giuliano Lanes de Almeida, Esp.<br>Profa. Luciane Yanase Hibara Kanashiro, Me.<br>Prof. Rodrigo da Silva do Nascimento, Me.<br>Prof. Winston Sen Lun Fung, Me.</p>
+  </div>
+  <div>
+    <p>{{CIDADE}}</p>
+    <p>2026</p>
+  </div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section class="pagina resumo">
+  <p class="centro" style="font-weight:bold">RESUMO</p>
+  <p style="text-align:justify">Este trabalho apresenta o front-end que desenvolvi para a rede de lanchonetes Raízes do Nordeste, com base no estudo de caso da disciplina. A rede tem unidades de tamanhos diferentes e atende por aplicativo, site, totem e balcão, além de ter programa de fidelidade e pagamento feito por uma empresa externa. Levantei os requisitos funcionais e não funcionais e as regras de negócio, fiz o diagrama de casos de uso com os cinco atores pedidos, a descrição do caso de uso Realizar Pagamento, a jornada do usuário, o diagrama de estados do pedido e um diagrama de sequência do pagamento. Também fiz wireframes para celular, computador, totem e telas da equipe. O protótipo foi programado em HTML, CSS e JavaScript, pensando primeiro no celular (mobile-first), com dados simulados, e está publicado na internet. Nele é possível fazer um pedido no aplicativo ou no totem, pagar em um provedor simulado, acompanhar o preparo pela tela da cozinha e retirar no balcão com a senha. A LGPD foi tratada nas próprias telas, com aviso de cookies, autorização separada para cada uso dos dados, uma central de privacidade e telas da equipe mostrando só o necessário. Por fim, montei um plano de testes com 22 cenários e 18 testes automatizados.</p>
+  <p style="text-indent:0;margin-top:12pt"><b>Palavras-chave:</b> front-end; mobile-first; multicanalidade; LGPD; integração de pagamento.</p>
+</section>
+
+<!-- ================= SUMÁRIO ================= -->
+<section class="pagina">
+  <p class="centro" style="font-weight:bold">SUMÁRIO</p>
+  <ul class="sumario" id="sumario">{{SUMARIO}}</ul>
+</section>
+
+<!-- ================= 1 INTRODUÇÃO ================= -->
+<h1 id="s1">1 Introdução</h1>
+<p>A Raízes do Nordeste começou como um negócio de família em Recife, com a Dona Francisca e os dois filhos, e virou uma rede de lanchonetes de comida nordestina em várias cidades. Com o crescimento, apareceram problemas que o estudo de caso descreve: o cliente pode pedir pelo aplicativo, pelo totem da loja, no balcão ou para retirada rápida, e espera encontrar a mesma coisa em todos eles. Só que as unidades não são iguais. Algumas têm cozinha completa e outras são menores, alguns produtos só existem no São João e os preços e receitas mudam um pouco de região para região. Além disso, a matriz quer acompanhar vendas e cancelamentos, e a diretoria quer um programa de fidelidade que respeite a LGPD.</p>
+<p>Escolhi a <b>trilha Front-End</b>. Meu objetivo foi projetar e programar as telas dessa plataforma de forma que o pedido siga o mesmo caminho em qualquer canal, desde a escolha no cardápio até a retirada, e deixar claro onde entram o back-end, o pagamento externo, a LGPD e os testes.</p>
+<p>Para isso, defini os seguintes objetivos específicos:</p>
+<ul>
+  <li>levantar os requisitos funcionais e não funcionais a partir do estudo de caso;</li>
+  <li>fazer a modelagem (casos de uso, jornada do usuário, estados do pedido e integração com o pagamento);</li>
+  <li>desenhar wireframes para celular, computador, totem e telas da equipe;</li>
+  <li>programar um protótipo navegável com dados simulados e publicar;</li>
+  <li>mostrar a LGPD funcionando nas telas;</li>
+  <li>criar um plano de testes com cenários de acerto e de erro.</li>
+</ul>
+<p>Os usuários do sistema são o <b>cliente</b>, que pede pelo aplicativo, site ou totem; o <b>atendente</b>, que faz pedidos no balcão, recebe pagamentos e entrega os pedidos; a <b>cozinha</b>, que prepara os pedidos; o <b>gerente</b>, que cuida do cardápio, do estoque e das promoções e vê os relatórios; e o <b>sistema de pagamento externo</b>, que faz a cobrança. Em horário de pico, qualquer falha (fila parada, item vendido sem estoque, cobrança em dobro) significa venda perdida e cliente insatisfeito, por isso o sistema é importante para a rede.</p>
+<p>Na seção 2 estão a análise do problema e os requisitos. A seção 3 traz os diagramas, a seção 4 a arquitetura das telas e os wireframes, a seção 5 a LGPD, a seção 6 os links e as telas do protótipo, a seção 7 o plano de testes e a seção 8 a conclusão.</p>
+
+<!-- ================= 2 ANÁLISE ================= -->
+<h1 id="s2">2 Análise do problema e requisitos</h1>
+<h2 id="s2-1">2.1 Leitura do estudo de caso</h2>
+<p>Lendo o estudo de caso, separei os principais problemas da rede e o que decidi fazer nas telas para resolver cada um. O Quadro 1 mostra essa relação.</p>
+<table>
+  <caption>Quadro 1 – Desafios do estudo de caso e decisões de interface</caption>
+  <thead><tr><th style="width:26%">Desafio do negócio</th><th>Decisão de projeto no front-end</th></tr></thead>
+  <tbody>
+    <tr><td>Multicanalidade (app, site, totem, balcão, pick-up)</td><td>Um único domínio de regras (cardápio, cupons, totais, estados do pedido) compartilhado por todos os canais; cada canal tem apenas a sua camada de apresentação. Um pedido feito em qualquer canal aparece na mesma fila da cozinha e do balcão, e o canal de origem fica registrado no pedido.</td></tr>
+    <tr><td>Unidades diferentes (cozinha completa ou reduzida, receitas regionais, produtos sazonais)</td><td>O cliente escolhe a unidade antes de ver o cardápio. Cada produto recebe uma situação calculada por unidade, com o motivo exato quando indisponível (“Só em unidades com cozinha completa”, “Volta na temporada junina”, “Esgotado nesta unidade”). Preço regional por fator da unidade e nota de receita local.</td></tr>
+    <tr><td>Estoque local e operação da loja</td><td>A sacola respeita o estoque da unidade; o estoque baixa só quando o pagamento é aprovado e volta em caso de cancelamento. O gerente pausa itens e ajusta estoque pela interface.</td></tr>
+    <tr><td>Gestão e auditoria da matriz</td><td>Painel com vendas por unidade, região, canal e produto, sempre agregado. Cancelamentos exigem motivo; descontos, ajustes de cardápio/estoque e acessos a dados pessoais geram registro de auditoria somente leitura.</td></tr>
+    <tr><td>Fidelização com LGPD</td><td>Pontos, níveis com desconto progressivo, recompensas e campanhas segmentadas, todos dependentes de consentimento por finalidade, revogável a qualquer momento na Central de privacidade.</td></tr>
+    <tr><td>Pagamento desacoplado</td><td>A interface só solicita o pagamento, abre o ambiente do provedor e registra a resposta (aprovado, recusado ou sem resposta). Dados de cartão nunca passam pela aplicação da Raízes. Chave de idempotência evita cobrança dupla.</td></tr>
+    <tr><td>Alta disponibilidade no pico</td><td>Interface leve, sem framework, com cerca de 48 KB compactados de código próprio; tratamento explícito de falhas e tempo limite; estados de carregamento e mensagens que dizem o que aconteceu e o que fazer.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-2">2.2 Atores e perfis de acesso</h2>
+<table>
+  <caption>Quadro 2 – Atores do sistema</caption>
+  <thead><tr><th style="width:20%">Ator</th><th style="width:22%">Canais</th><th>Responsabilidades e dados a que tem acesso</th></tr></thead>
+  <tbody>
+    <tr><td>Cliente</td><td>Aplicativo, site, totem</td><td>Consulta cardápio da unidade, monta pedido, paga, acompanha status, participa do programa de fidelidade e gerencia seus próprios dados. Pode pedir sem conta.</td></tr>
+    <tr><td>Atendente</td><td>Balcão</td><td>Registra pedido assistido, recebe pagamento de pedidos pendentes, entrega pedido conferindo a senha, cancela com motivo. Vê apenas primeiro nome e final do celular do cliente.</td></tr>
+    <tr><td>Cozinha</td><td>Tela da cozinha (KDS)</td><td>Visualiza a fila da unidade, inicia preparo e marca como pronto. Vê itens, observações, canal e primeiro nome.</td></tr>
+    <tr><td>Gerente / Administrador</td><td>Painel de gestão</td><td>Gerencia disponibilidade, estoque, temporada sazonal e campanhas; consulta relatórios agregados e auditoria. Herda as permissões do atendente. Não vê dados pessoais nos relatórios.</td></tr>
+    <tr><td>Sistema de pagamento externo</td><td>Integração</td><td>Recebe a solicitação, processa a cobrança no próprio ambiente e devolve o resultado (aprovado com transação, ou recusado com motivo).</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-3">2.3 Requisitos funcionais</h2>
+<p>Para priorizar os requisitos funcionais (RF) usei o método MoSCoW: M para obrigatório, S para importante e C para desejável. Coloquei também em quais canais cada requisito aparece e em qual tela do protótipo ele foi feito, para facilitar a conferência.</p>
+<table>
+  <caption>Quadro 3 – Requisitos funcionais</caption>
+  <thead><tr><th style="width:7%">ID</th><th>Requisito</th><th style="width:15%">Canais</th><th style="width:5%">Pr.</th><th style="width:17%">Tela / rota</th></tr></thead>
+  <tbody>
+    <tr><td>RF01</td><td>Cadastrar cliente com nome, e-mail, celular e senha; nascimento opcional; aceite obrigatório de termos e política, com versão registrada.</td><td>App, site</td><td>M</td><td>#/cadastro</td></tr>
+    <tr><td>RF02</td><td>Autenticar cliente por e-mail e senha, com bloqueio temporário após 5 tentativas erradas.</td><td>App, site</td><td>M</td><td>#/entrar</td></tr>
+    <tr><td>RF03</td><td>Permitir pedido sem conta (visitante e totem), pedindo apenas o nome para chamada.</td><td>Todos</td><td>M</td><td>#/checkout, #/totem</td></tr>
+    <tr><td>RF04</td><td>Selecionar a unidade de retirada, exibindo formato, endereço e horário.</td><td>App, site, totem</td><td>M</td><td>#/unidades</td></tr>
+    <tr><td>RF05</td><td>Exibir cardápio dinâmico por unidade, com preço local, categorias, selos (vegetariano, sem glúten), alerta de últimas unidades e motivo de indisponibilidade.</td><td>Todos</td><td>M</td><td>#/cardapio</td></tr>
+    <tr><td>RF06</td><td>Exibir variação regional de receita quando houver.</td><td>App, site</td><td>S</td><td>Detalhe do produto</td></tr>
+    <tr><td>RF07</td><td>Adicionar itens à sacola com quantidade e observação, limitados ao estoque da unidade; trocar de unidade esvazia a sacola com aviso.</td><td>Todos</td><td>M</td><td>#/sacola</td></tr>
+    <tr><td>RF08</td><td>Aplicar cupom de promoção com validação de canal, período, primeiro pedido e segmentação.</td><td>Todos</td><td>M</td><td>#/sacola</td></tr>
+    <tr><td>RF09</td><td>Calcular totais: subtotal, cupom, desconto do nível de fidelidade e recompensa resgatada; total nunca negativo.</td><td>Todos</td><td>M</td><td>#/sacola</td></tr>
+    <tr><td>RF10</td><td>Escolher forma de pagamento (PIX, crédito, débito; no totem também “pagar no caixa”; no balcão também dinheiro).</td><td>Todos</td><td>M</td><td>#/checkout</td></tr>
+    <tr><td>RF11</td><td>Solicitar pagamento ao serviço externo e exibir o retorno visual (aprovado, recusado com motivo, sem resposta) sem processar dados de cartão.</td><td>Todos</td><td>M</td><td>#/pagamento/:id</td></tr>
+    <tr><td>RF12</td><td>Permitir nova tentativa, troca de forma de pagamento ou cancelamento após recusa.</td><td>Todos</td><td>M</td><td>#/pagamento/:id</td></tr>
+    <tr><td>RF13</td><td>Conciliar pagamento sem resposta por consulta com a chave de idempotência.</td><td>Todos</td><td>M</td><td>#/pagamento/:id</td></tr>
+    <tr><td>RF14</td><td>Acompanhar status do pedido em linha do tempo, com senha de retirada, atualizando sem recarregar a página.</td><td>App, site, totem</td><td>M</td><td>#/pedido/:id</td></tr>
+    <tr><td>RF15</td><td>Listar o histórico de pedidos do cliente.</td><td>App, site</td><td>S</td><td>#/pedidos</td></tr>
+    <tr><td>RF16</td><td>Programa de fidelidade: 1 ponto por real pago, níveis Semente, Broto e Raiz com 0, 5 e 10% de desconto, e resgate de recompensas.</td><td>App, site, totem, balcão</td><td>M</td><td>#/fidelidade</td></tr>
+    <tr><td>RF17</td><td>Identificar cliente no totem e no balcão pelo celular apenas para somar pontos, mostrando dados mascarados.</td><td>Totem, balcão</td><td>S</td><td>#/totem, #/balcao</td></tr>
+    <tr><td>RF18</td><td>Exibir promoções e campanhas por canal; campanhas segmentadas só para quem consentiu.</td><td>Todos</td><td>M</td><td>#/promocoes</td></tr>
+    <tr><td>RF19</td><td>Central de privacidade: alterar consentimentos, ver histórico, baixar cópia dos dados (JSON) e excluir conta com anonimização dos pedidos.</td><td>App, site</td><td>M</td><td>#/privacidade</td></tr>
+    <tr><td>RF20</td><td>Aviso de privacidade (cookies/medição) com opção “só os essenciais” e revisão posterior.</td><td>App, site</td><td>M</td><td>Banner</td></tr>
+    <tr><td>RF21</td><td>Fila da cozinha por unidade, com ordem de chegada, tempo decorrido, observações e avanço de status.</td><td>Cozinha</td><td>M</td><td>#/cozinha</td></tr>
+    <tr><td>RF22</td><td>Balcão: registrar pedido assistido, receber pagamentos pendentes, entregar por senha, cancelar com motivo.</td><td>Balcão</td><td>M</td><td>#/balcao</td></tr>
+    <tr><td>RF23</td><td>Gestão: pausar/reativar produto e ajustar estoque por unidade, abrir/encerrar temporada sazonal, ver campanhas e alcance de consentimento.</td><td>Gestão</td><td>M</td><td>#/gerente</td></tr>
+    <tr><td>RF24</td><td>Relatórios agregados por unidade, região, canal e produto, e trilha de auditoria somente leitura.</td><td>Gestão</td><td>M</td><td>#/gerente</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-4">2.4 Requisitos não funcionais</h2>
+<table>
+  <caption>Quadro 4 – Requisitos não funcionais</caption>
+  <thead><tr><th style="width:7%">ID</th><th style="width:16%">Categoria</th><th>Requisito</th><th style="width:28%">Critério de aceite / métrica</th></tr></thead>
+  <tbody>
+    <tr><td>RNF01</td><td>Mobile-first</td><td>Estilos base escritos para telas pequenas; telas maiores recebem acréscimos por media queries.</td><td>CSS sem regras de “desfazer”; breakpoints em 640 px e 960 px.</td></tr>
+    <tr><td>RNF02</td><td>Responsividade</td><td>Todas as telas utilizáveis de 360 px a 1920 px, sem rolagem horizontal da página.</td><td>Matriz de responsividade (seção 7.4).</td></tr>
+    <tr><td>RNF03</td><td>Desempenho</td><td>Carregamento rápido em 4G: sem framework, fotos leves com carregamento sob demanda e ilustração SVG de reserva.</td><td>Código próprio ≈ 48 KB compactado; LCP &lt; 2,5 s e INP &lt; 200 ms (Core Web Vitals).</td></tr>
+    <tr><td>RNF04</td><td>Escalabilidade</td><td>Front-end estático servido por CDN; regras isoladas em módulo de domínio; novas unidades e produtos entram por dados, sem alterar código.</td><td>Adicionar unidade = 1 registro no catálogo.</td></tr>
+    <tr><td>RNF05</td><td>Tolerância a falhas</td><td>Tempo limite de 6 s na integração de pagamento; conciliação; mensagens orientando o próximo passo.</td><td>Nenhum cenário de falha deixa o usuário sem ação possível.</td></tr>
+    <tr><td>RNF06</td><td>Consistência</td><td>Transições de status validadas por máquina de estados; sincronização entre abas/canais.</td><td>Transição inválida é rejeitada (UT14).</td></tr>
+    <tr><td>RNF07</td><td>Acessibilidade</td><td>WCAG 2.2 nível AA: contraste, foco visível, rótulos, navegação por teclado, aria-live, respeito a movimento reduzido.</td><td>Contraste ≥ 4,5:1; alvos de toque ≥ 44 px (64 px no totem).</td></tr>
+    <tr><td>RNF08</td><td>Usabilidade</td><td>Linguagem simples, botões com verbo de ação, erros que explicam como corrigir.</td><td>Pedido completo em até 3 min por usuário novo (seção 7.5).</td></tr>
+    <tr><td>RNF09</td><td>Segurança</td><td>Saída escapada contra XSS; senha armazenada por hash; bloqueio por tentativas; nenhum dado de cartão no front-end.</td><td>Revisão OWASP Top 10 na camada de interface.</td></tr>
+    <tr><td>RNF10</td><td>Privacidade</td><td>Privacy by design: minimização, consentimento granular, transparência e direitos do titular na interface.</td><td>Seção 5 e cenários CT13–CT18.</td></tr>
+    <tr><td>RNF11</td><td>Auditabilidade</td><td>Registro de cancelamentos, descontos, ajustes e acessos a dados pessoais com ator e horário.</td><td>Toda ação sensível aparece na aba Auditoria.</td></tr>
+    <tr><td>RNF12</td><td>Manutenibilidade</td><td>Código modular (dados, domínio, estado, integração, telas), comentado e versionado em Git.</td><td>Regras cobertas por testes automatizados.</td></tr>
+    <tr><td>RNF13</td><td>Compatibilidade</td><td>Navegadores atuais (Chrome, Edge, Firefox, Safari) em Android, iOS e desktop.</td><td>Testes de navegação nos quatro motores.</td></tr>
+    <tr><td>RNF14</td><td>Segurança do totem</td><td>Sessão do totem é apagada após conclusão ou inatividade.</td><td>Aviso aos 60 s e limpeza aos 90 s.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-5">2.5 Regras de negócio</h2>
+<table>
+  <caption>Quadro 5 – Regras de negócio</caption>
+  <thead><tr><th style="width:7%">ID</th><th>Regra</th></tr></thead>
+  <tbody>
+    <tr><td>RN01</td><td>O cliente tem identificador interno gerado pelo sistema; e-mail e celular são dados cadastrais, não identificadores de negócio.</td></tr>
+    <tr><td>RN02</td><td>O cardápio e os preços dependem da unidade; o preço final é o preço base multiplicado pelo fator regional da unidade.</td></tr>
+    <tr><td>RN03</td><td>Itens que exigem chapa ou forno só são vendidos em unidades com cozinha completa.</td></tr>
+    <tr><td>RN04</td><td>Itens sazonais (juninos) só ficam disponíveis quando a gerência abre a temporada na rede.</td></tr>
+    <tr><td>RN05</td><td>A sacola pertence a uma única unidade; trocar de unidade a esvazia, após confirmação.</td></tr>
+    <tr><td>RN06</td><td>O estoque é baixado somente após pagamento aprovado e devolvido em caso de cancelamento.</td></tr>
+    <tr><td>RN07</td><td>O pedido só entra na fila da cozinha após confirmação do pagamento (ou recebimento no caixa).</td></tr>
+    <tr><td>RN08</td><td>Pontos são creditados apenas para clientes com consentimento de fidelidade, após aprovação do pagamento: 1 ponto por real inteiro pago.</td></tr>
+    <tr><td>RN09</td><td>O nível é definido pelos pontos acumulados (Semente 0, Broto 200, Raiz 600) e concede 0%, 5% ou 10% sobre o valor após cupom.</td></tr>
+    <tr><td>RN10</td><td>Cupons têm canais permitidos; RAIZES10 vale apenas no primeiro pedido pago da conta; MEUDIA exige consentimento de personalização e data de nascimento no mês corrente.</td></tr>
+    <tr><td>RN11</td><td>Cancelamento pela equipe exige motivo e gera auditoria; o cliente pode cancelar até o início do preparo.</td></tr>
+    <tr><td>RN12</td><td>Cada solicitação de pagamento usa uma chave de idempotência; repetir a solicitação com a mesma chave nunca gera nova cobrança.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-6">2.6 Ambiguidades tratadas e premissas</h2>
+<p>O próprio estudo de caso avisa que nem tudo está escrito. Nos pontos em que fiquei em dúvida, tomei as decisões abaixo:</p>
+<ul>
+  <li><b>Pedido sem cadastro:</b> decidi permitir. Obrigar o cliente a criar conta no totem, de manhã cedo, ia aumentar a fila. Quem tem conta ganha pontos, então a conta vira uma vantagem.</li>
+  <li><b>Idade e perfil:</b> o caso fala em usar idade e perfil nas campanhas. Deixei a data de nascimento opcional e ela só é salva se o cliente autorizar ofertas personalizadas. Se ele não autorizar, o sistema descarta a data.</li>
+  <li><b>Quando baixar o estoque:</b> se baixasse ao colocar na sacola, quem desistisse deixaria o item preso. Por isso o estoque só baixa depois do pagamento aprovado. Para diminuir o risco de faltar, a tela avisa quando restam poucas unidades e não deixa colocar mais do que tem.</li>
+  <li><b>Totem com pagamento no caixa:</b> o pedido fica como "aguardando pagamento" e só vai para a cozinha depois que o atendente recebe.</li>
+  <li><b>Login da equipe:</b> no protótipo as telas da equipe abrem direto, para facilitar a correção. Num sistema real cada pessoa teria seu login, e deixei um aviso sobre isso nas telas.</li>
+</ul>
+
+<!-- ================= 3 MODELAGEM ================= -->
+<h1 id="s3">3 Modelagem do sistema</h1>
+<h2 id="s3-1">3.1 Diagrama de casos de uso</h2>
+<p>A Figura 1 mostra o diagrama de casos de uso com os cinco atores pedidos no roteiro. Os casos do pagamento estão em amarelo. Usei «include» quando um caso sempre chama o outro (por exemplo, Realizar pagamento sempre solicita o pagamento ao provedor, e Cancelar pedido sempre grava a auditoria) e «extend» quando é opcional (aplicar cupom e usar pontos). O gerente herda o que o atendente pode fazer.</p>
+<figure>
+  <figcaption>Figura 1 – Diagrama de casos de uso da plataforma Raízes do Nordeste</figcaption>
+  <img src="diagramas/casos-de-uso.svg" style="max-height:17.5cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<h2 id="s3-2">3.2 Descrição da feature: UC05 – Realizar pagamento</h2>
+<p>Escolhi detalhar o pagamento porque é a parte que conversa com o sistema externo e onde mais coisas podem dar errado. Segui o modelo de descrição do roteiro.</p>
+<table class="uc">
+  <caption>Quadro 6 – Descrição do caso de uso UC05 – Realizar pagamento</caption>
+  <tbody>
+    <tr><td>Descrição</td><td>Envia a solicitação de pagamento do pedido ao provedor externo, apresenta o ambiente do provedor ao cliente, recebe a resposta, registra o resultado e atualiza o status do pedido.</td></tr>
+    <tr><td>Ator principal</td><td>Cliente (aplicativo, site ou totem). No balcão, o Atendente (via UC10).</td></tr>
+    <tr><td>Demais atores</td><td>Sistema de Pagamento Externo; Cozinha (recebe o pedido após aprovação).</td></tr>
+    <tr><td>Pré-condições</td><td>1. Sacola com ao menos um item disponível na unidade escolhida.<br>2. Nome para chamada informado.<br>3. Forma de pagamento escolhida.<br>4. Pedido criado com status AGUARDANDO_PAGAMENTO e chave de idempotência gerada.</td></tr>
+    <tr><td>Pós-condições</td><td>Sucesso: pedido RECEBIDO, transação registrada, estoque baixado, pontos creditados (se houver consentimento), sacola esvaziada e pedido na fila da cozinha.<br>Falha: pedido PAGAMENTO_RECUSADO ou AGUARDANDO_PAGAMENTO, nenhum valor cobrado, nenhuma baixa de estoque.</td></tr>
+    <tr><td>Origem das informações</td><td>1. Sacola e unidade (front-end);<br>2. Catálogo e estoque da unidade (API de catálogo);<br>3. Resposta do provedor de pagamento (webhook/consulta).</td></tr>
+    <tr><td>Usuários responsáveis</td><td>Gerente da unidade (conciliação de pendências); área financeira da matriz.</td></tr>
+    <tr><td>Pendências</td><td>Definir provedor real e prazo de expiração do PIX; definir política de estorno automático.</td></tr>
+    <tr><td>Fluxo base</td><td>1. Cliente toca em *PAGAR na tela de pagamento;<br>2. Sistema cria o pedido (AGUARDANDO_PAGAMENTO) e gera a chave de idempotência; [RN12]<br>3. Sistema abre o checkout do provedor com valor e chave;<br>4. Cliente paga no ambiente do provedor (lê o QR Code PIX ou digita o cartão no provedor);<br>5. Sistema exibe “Aguardando confirmação do provedor”;<br>6. Provedor responde APROVADO com o identificador da transação;<br>7. Sistema registra a transação, baixa o estoque e credita pontos; [RN06, RN08]<br>8. Sistema muda o pedido para RECEBIDO e o envia à fila da cozinha; [RN07]<br>9. Sistema mostra a senha de retirada e a linha do tempo do pedido.</td></tr>
+    <tr><td>Fluxo alternativo A1 – Pagamento recusado</td><td>6a. Provedor responde RECUSADO com motivo;<br>6b. Sistema muda o pedido para PAGAMENTO_RECUSADO e exibe o motivo e “Nenhum valor foi cobrado”;<br>6c. Cliente escolhe tentar de novo (volta ao passo 3), trocar a forma de pagamento ou cancelar o pedido.</td></tr>
+    <tr><td>Fluxo alternativo A2 – Provedor sem resposta</td><td>6a. Não há resposta em 6 segundos;<br>6b. Sistema informa “O provedor demorou a responder; estamos conferindo” e consulta o provedor pela chave de idempotência;<br>6c. Se o pagamento consta como aprovado, segue do passo 7;<br>6d. Se não consta, mantém o pedido como AGUARDANDO_PAGAMENTO, explica que nada será cobrado sem confirmação e oferece “Verificar de novo”.</td></tr>
+    <tr><td>Fluxo alternativo A3 – Pagar no caixa (totem)</td><td>3a. Cliente escolhe “Pagar no caixa”;<br>3b. Sistema exibe a senha e orienta ir ao caixa; o pedido aparece para o atendente em “A pagar”; o atendente executa o recebimento (UC10) e o fluxo segue do passo 7.</td></tr>
+    <tr><td>Regras de negócio</td><td>RN06, RN07, RN08, RN09, RN10, RN12.</td></tr>
+  </tbody>
+</table>
+<p>Como o pagamento é feito por outra empresa, o sistema da Raízes nunca recebe os dados do cartão, só o resultado. Isso é mais seguro, diminui as exigências do padrão PCI-DSS e permite trocar de provedor sem mexer nas telas. Tratei três respostas possíveis (aprovado, recusado e sem resposta) e cada uma leva o usuário para um próximo passo. A Figura 2 mostra a troca de mensagens.</p>
+<figure>
+  <figcaption>Figura 2 – Diagrama de sequência da integração de pagamento</figcaption>
+  <img src="diagramas/sequencia-pagamento.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<h2 id="s3-3">3.3 Diagrama da jornada do usuário</h2>
+<p>A Figura 3 mostra o caminho do cliente, do primeiro contato com o cardápio até o pagamento e a retirada. Cada coluna é uma etapa e os losangos são decisões. As cores separam as telas do cliente, os pontos de LGPD, o sistema externo, os tratamentos de erro e os estados do pedido.</p>
+<figure>
+  <figcaption>Figura 3 – Jornada do usuário: do cardápio à retirada</figcaption>
+  <img src="diagramas/jornada-usuario.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<p>Algumas escolhas da jornada precisam de explicação. A unidade é escolhida antes do cardápio, porque cada loja tem itens e preços diferentes, e mostrar um cardápio geral faria o cliente escolher coisas que a loja dele não tem. O login só é pedido depois que o cliente montou a sacola, e é opcional. Já o pagamento acontece numa tela com o visual do provedor, para o cliente perceber que está pagando em outro sistema. Se for aprovado, o pedido vai para a cozinha. Se for recusado, ele pode tentar de novo ou cancelar. Se o provedor não responder, o sistema consulta se o pagamento passou antes de fazer qualquer outra coisa.</p>
+
+<h2 id="s3-4">3.4 Estados do pedido</h2>
+<p>O pedido passa pelos mesmos estados em todos os canais (Figura 4). No código, a função <code>podeTransitar()</code> não deixa o pedido pular etapas, por exemplo ir para a cozinha sem estar pago. Para cancelar, a equipe precisa informar o motivo.</p>
+<figure>
+  <figcaption>Figura 4 – Diagrama de estados do pedido</figcaption>
+  <img src="diagramas/estados-pedido.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<!-- ================= 4 ARQUITETURA ================= -->
+<h1 id="s4">4 Arquitetura da interface e wireframes</h1>
+<h2 id="s4-1">4.1 Tecnologias e organização do código</h2>
+<p>Escolhi a Opção B do roteiro e programei com HTML5, CSS3 e JavaScript puro, separado em módulos. Não usei React nem outro framework por três motivos: o site fica leve para celulares mais simples e para o totem, pode ser publicado direto no GitHub Pages sem precisar compilar, e fica mais fácil mostrar como cada regra foi feita. O site tem uma página só (SPA), e a navegação entre as telas usa o <i>hash</i> do endereço (#/cardapio, #/sacola etc.).</p>
+<table>
+  <caption>Quadro 7 – Módulos do front-end e responsabilidade de cada um</caption>
+  <thead><tr><th style="width:22%">Arquivo</th><th>Responsabilidade</th><th style="width:30%">Equivalente em produção</th></tr></thead>
+  <tbody>
+    <tr><td>js/data.js</td><td>Dados simulados: unidades, produtos, estoque inicial, promoções, níveis, recompensas, finalidades LGPD, histórico agregado.</td><td>API de catálogo e de relatórios</td></tr>
+    <tr><td>js/domain.js</td><td>Regras puras: disponibilidade por unidade, preço regional, cupons, níveis, totais, validações, máscaras, máquina de estados.</td><td>Regras replicadas e validadas no back-end</td></tr>
+    <tr><td>js/store.js</td><td>Estado da aplicação, persistência local, auditoria, sincronização entre abas (evento <code>storage</code>).</td><td>API de pedidos + WebSocket/SSE para status</td></tr>
+    <tr><td>js/payment.js</td><td>Simulação do provedor externo com idempotência, tempo limite e consulta.</td><td>SDK/checkout do provedor + webhook no back-end</td></tr>
+    <tr><td>js/app.js, totem.js, equipe.js</td><td>Roteador e telas de cada canal (cliente, totem, balcão, cozinha, gerência).</td><td>Mesmos módulos, consumindo a API</td></tr>
+    <tr><td>css/styles.css</td><td>Tokens de design, componentes e breakpoints mobile-first.</td><td>Design system compartilhado</td></tr>
+    <tr><td>tests/</td><td>Testes automatizados e script de captura de evidências.</td><td>Pipeline de CI</td></tr>
+  </tbody>
+</table>
+<p>Separei o código pensando no back-end. O arquivo <code>domain.js</code> tem as regras que o servidor também vai ter que conferir: o front-end confere para avisar o usuário na hora, e o back-end confere de novo por segurança. Quando existir uma API de verdade, basta trocar o <code>store.js</code> por chamadas REST e o <code>payment.js</code> pela biblioteca do provedor, sem refazer as telas. No protótipo, o status do pedido passa de uma aba para a outra pelo armazenamento do navegador; no sistema real ele chegaria por WebSocket.</p>
+
+<h2 id="s4-2">4.2 Identidade visual e componentes</h2>
+<p>Para as cores me inspirei no Nordeste: azul anil (do cordel), amarelo milho, vermelho urucum e verde mandacaru, com fundo branco para facilitar a leitura. No topo de todas as telas coloquei uma faixa de bandeirinhas de São João, feita só com CSS. Nos títulos usei a fonte Alfa Slab One, que lembra os cartazes de xilogravura, e no texto a Atkinson Hyperlegible, que foi criada para pessoas com baixa visão e ajuda na leitura no totem. Cada produto tem foto própria (arquivos JPEG de 6 a 70 KB, carregados sob demanda com <code>loading="lazy"</code>, para não atrasar a primeira tela); se a foto de um item novo ainda não existir, a interface usa uma ilustração em SVG da categoria, para que o cardápio nunca fique com espaço vazio.</p>
+<p>Os botões principais são azuis, o botão de pagar é amarelo e as ações de apagar ou cancelar têm borda vermelha. Os avisos de privacidade têm uma faixa verde do lado esquerdo e os erros uma faixa vermelha. Procurei escrever nos botões exatamente o que eles fazem ("Pagar R$ 19,38", "Começar preparo", "Excluir minha conta") e, nas mensagens de erro, explicar o que aconteceu e como resolver.</p>
+
+<h2 id="s4-3">4.3 Mobile-first, responsividade e canais</h2>
+<p>Escrevi o CSS primeiro para telas de 360 px de largura (celular) e depois fui acrescentando regras para telas maiores. A partir de 640 px os produtos aparecem em duas colunas; a partir de 960 px o menu de baixo vai para o topo, o cardápio fica com três colunas e o resumo da sacola fica ao lado. O totem usa o mesmo CSS, mas com letras e botões maiores (64 px de altura) e um fluxo próprio, que começa numa tela de boas-vindas, não pede login e se limpa sozinho. Nas telas da equipe dei prioridade a mostrar bastante informação: a cozinha tem três colunas (novos, em preparo e prontos), com uma cor para cada canal, e o balcão tem abas.</p>
+
+<h2 id="s4-4">4.4 Wireframes de baixa fidelidade</h2>
+<p>Fiz os wireframes antes de programar, para decidir onde cada informação ficaria. A Figura 5 mostra o fluxo principal no celular, a Figura 6 o site no computador, o totem e as telas da equipe, e a Figura 7 as telas de privacidade e do provedor de pagamento.</p>
+<figure>
+  <figcaption>Figura 5 – Wireframes mobile do fluxo principal</figcaption>
+  <img src="diagramas/wireframe-mobile.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 6 – Wireframes desktop, totem, cozinha e gerência</figcaption>
+  <img src="diagramas/wireframe-desktop-totem-equipe.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 7 – Wireframes de privacidade (LGPD) e do provedor de pagamento</figcaption>
+  <img src="diagramas/wireframe-lgpd-pagamento.svg">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<h2 id="s4-5">4.5 Mapa de navegação</h2>
+<table>
+  <caption>Quadro 8 – Rotas do protótipo por canal</caption>
+  <thead><tr><th style="width:18%">Canal</th><th>Rotas (após o endereço publicado)</th></tr></thead>
+  <tbody>
+    <tr><td>Vitrine de canais</td><td>#/ (atalhos para todos os canais e conta de demonstração)</td></tr>
+    <tr><td>App e site</td><td>#/unidades → #/cardapio → #/sacola → #/checkout → #/pagamento/:id → #/pedido/:id; #/pedidos, #/promocoes, #/fidelidade, #/entrar, #/cadastro, #/conta, #/privacidade, #/politica</td></tr>
+    <tr><td>Totem</td><td>#/totem → #/totem/cardapio → #/totem/revisar → #/totem/pagamento/:id → #/totem/senha/:id</td></tr>
+    <tr><td>Equipe</td><td>#/balcao (novo pedido, a pagar, em andamento), #/cozinha, #/gerente (vendas, cardápio e estoque, campanhas, auditoria)</td></tr>
+  </tbody>
+</table>
+
+<!-- ================= 5 LGPD ================= -->
+<h1 id="s5">5 LGPD e privacidade na interface</h1>
+<p>No estudo de caso a diretoria diz que conhecer o cliente é importante, mas respeitar a privacidade é obrigatório. Procurei mostrar isso nas telas, e não só no texto, usando como base os princípios do art. 6º da LGPD (Lei nº 13.709/2018). O Quadro 9 mostra onde cada princípio aparece no protótipo.</p>
+<table>
+  <caption>Quadro 9 – Princípios da LGPD e sua materialização na interface</caption>
+  <thead><tr><th style="width:22%">Princípio / direito</th><th>Como aparece no protótipo</th></tr></thead>
+  <tbody>
+    <tr><td>Finalidade e consentimento (arts. 6º, I; 7º, I; 8º)</td><td>Cadastro com três finalidades independentes (fidelidade, ofertas por e-mail, ofertas personalizadas), todas desmarcadas, cada uma com explicação do uso. Aceite de termos separado e obrigatório. Programa de pontos só funciona com consentimento.</td></tr>
+    <tr><td>Necessidade / minimização (art. 6º, III)</td><td>Cadastro pede só o necessário; nascimento é opcional e descartado se não houver consentimento de personalização. Pedido sem conta pede apenas um nome para chamada. Equipe vê “Maria, final 1234”; cozinha vê primeiro nome.</td></tr>
+    <tr><td>Transparência (art. 6º, VI; art. 9º)</td><td>Política de privacidade em linguagem simples com tabela dado → finalidade → base legal; avisos contextuais (“Pedimos só o necessário”, “Seus dados de pagamento não ficam com a Raízes”).</td></tr>
+    <tr><td>Livre acesso e portabilidade (art. 18, II e V)</td><td>Botão “Baixar meus dados (JSON)” na Central de privacidade.</td></tr>
+    <tr><td>Revogação do consentimento (art. 8º, §5º; art. 18, IX)</td><td>Autorizações alteráveis a qualquer momento, com histórico datado de cada mudança.</td></tr>
+    <tr><td>Eliminação (art. 18, VI) e anonimização (art. 5º, XI)</td><td>“Excluir minha conta” com confirmação digitada; apaga dados pessoais e pontos e anonimiza pedidos, mantidos apenas para obrigação fiscal.</td></tr>
+    <tr><td>Segurança e prevenção (art. 6º, VII e VIII)</td><td>Dados de cartão no provedor; senha com hash; bloqueio por tentativas; limpeza automática do totem; escape de conteúdo contra XSS.</td></tr>
+    <tr><td>Responsabilização (art. 6º, X; art. 37)</td><td>Auditoria de consentimentos, acessos a dados pessoais (consulta por celular no totem/balcão), cancelamentos, descontos e ajustes.</td></tr>
+    <tr><td>Uso compartilhado para a matriz</td><td>Relatórios e campanhas mostram apenas números agregados e contagem de público consentido.</td></tr>
+    <tr><td>Cookies e medição</td><td>Banner com “Aceitar medição” e “Só os essenciais” com o mesmo peso visual; preferência revisável.</td></tr>
+  </tbody>
+</table>
+<div class="lado">
+  <div><img src="img/01-mobile-unidades-cookies.png"><small>(a) Aviso de privacidade</small></div>
+  <div><img src="img/10-mobile-cadastro-erros.png" style="max-height:11.5cm;object-fit:cover;object-position:top;height:11.5cm"><small>(b) Cadastro com consentimento</small></div>
+  <div><img src="img/11-mobile-privacidade.png" style="object-fit:cover;object-position:top;height:11.5cm"><small>(c) Central de privacidade</small></div>
+</div>
+<p class="centro" style="font-size:10pt;margin-top:4pt">Figura 8 – Elementos de LGPD na interface. Fonte: o autor (2026).</p>
+
+<!-- ================= 6 ENTREGA TÉCNICA ================= -->
+<h1 id="s6">6 Entrega técnica</h1>
+<div class="caixa">
+  <p><b>Opção escolhida:</b> B – Codificação (HTML, CSS e JavaScript puros, dados simulados).</p>
+  <p><b>Aplicação publicada:</b> <a href="{{SITE}}">{{SITE}}</a></p>
+  <p><b>Repositório Git:</b> <a href="{{REPO}}">{{REPO}}</a></p>
+  <p><b>Testes automatizados:</b> <a href="{{SITE}}tests/tests.html">{{SITE}}tests/tests.html</a></p>
+  <p><b>Conta de demonstração:</b> maria@exemplo.com / senha Raizes2026 (pontos e nível Broto já carregados). Os pagamentos são simulados; nenhum dado real é solicitado.</p>
+</div>
+<p>Para ver os canais funcionando juntos, sugiro abrir o aplicativo numa aba e a cozinha em outra. O pedido pago no aplicativo aparece na hora na cozinha e, quando a cozinha avança o preparo, a tela do cliente muda sozinha. Na tela de pagamento existe um quadro "Resultado simulado" para escolher se o pagamento vai ser aprovado, recusado ou ficar sem resposta. Na página inicial há um link para apagar os dados e começar de novo.</p>
+<div class="lado">
+  <div><img src="img/02-mobile-cardapio.png"><small>(a) Cardápio da unidade</small></div>
+  <div><img src="img/04-mobile-sacola.png" style="object-fit:cover;object-position:top;height:11.5cm"><small>(b) Sacola com cupom e nível</small></div>
+  <div><img src="img/06-mobile-pagamento-provedor.png" style="object-fit:cover;object-position:top;height:11.5cm"><small>(c) Checkout do provedor</small></div>
+</div>
+<p class="centro" style="font-size:10pt;margin-top:4pt">Figura 9 – Aplicativo: cardápio, sacola e pagamento. Fonte: o autor (2026).</p>
+<div class="lado">
+  <div><img src="img/07-mobile-pagamento-recusado.png"><small>(a) Pagamento recusado</small></div>
+  <div><img src="img/07b-mobile-conciliando.png"><small>(b) Conciliação após falha</small></div>
+  <div><img src="img/08b-mobile-status-preparo.png" style="object-fit:cover;object-position:top;height:11.5cm"><small>(c) Status do pedido</small></div>
+</div>
+<p class="centro" style="font-size:10pt;margin-top:4pt">Figura 10 – Retorno visual do pagamento e acompanhamento do pedido. Fonte: o autor (2026).</p>
+<figure>
+  <figcaption>Figura 11 – Site no computador: cardápio da unidade</figcaption>
+  <img src="img/14-desktop-cardapio.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<div class="lado">
+  <div><img src="img/15-totem-inicio.png"><small>(a) Tela inicial</small></div>
+  <div><img src="img/16-totem-cardapio.png"><small>(b) Cardápio por toque</small></div>
+</div>
+<div class="lado" style="margin-top:8pt">
+  <div><img src="img/17-totem-identificacao.png"><small>(c) Identificação opcional com aviso</small></div>
+  <div><img src="img/18-totem-senha.png"><small>(d) Senha após pagamento</small></div>
+</div>
+<p class="centro" style="font-size:10pt;margin-top:4pt">Figura 12 – Totem de autoatendimento. Fonte: o autor (2026).</p>
+<figure>
+  <figcaption>Figura 13 – Cozinha: fila da unidade com pedidos de todos os canais</figcaption>
+  <img src="img/19-cozinha.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 14 – Balcão: pedido assistido</figcaption>
+  <img src="img/20-balcao.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 15 – Gerência: vendas agregadas por unidade, região, canal e produto</figcaption>
+  <img src="img/21-gerencia-vendas.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 16 – Gerência: disponibilidade e estoque por unidade</figcaption>
+  <img src="img/22-gerencia-cardapio.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+<figure>
+  <figcaption>Figura 17 – Gerência: trilha de auditoria</figcaption>
+  <img src="img/23-gerencia-auditoria.png" style="max-height:10cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<!-- ================= 7 TESTES ================= -->
+<h1 id="s7">7 Plano de testes</h1>
+<h2 id="s7-1">7.1 Estratégia</h2>
+<p>Dividi os testes em quatro tipos:</p>
+<ol>
+  <li>testes unitários das regras de negócio, automáticos, que rodam no navegador;</li>
+  <li>testes funcionais das telas, com cenários de acerto e de erro;</li>
+  <li>testes de integração com o pagamento simulado (aprovado, recusado, sem resposta e cobrança repetida);</li>
+  <li>testes não funcionais: responsividade, usabilidade, acessibilidade, privacidade e desempenho no horário de pico.</li>
+</ol>
+<p>Uma versão só entra em teste depois de publicada no ambiente de homologação e com os testes unitários passando. Ela só é liberada quando todos os cenários forem executados sem nenhum defeito grave em aberto.</p>
+<table>
+  <caption>Quadro 10 – Ferramentas e ambiente de testes</caption>
+  <thead><tr><th style="width:24%">Tipo</th><th>Ferramenta</th><th style="width:34%">Uso</th></tr></thead>
+  <tbody>
+    <tr><td>Unitário</td><td>Executor próprio em <code>tests/tests.html</code> (sem dependências)</td><td>18 casos: regras, validações, estados, idempotência</td></tr>
+    <tr><td>Funcional / E2E</td><td>Chrome headless via DevTools Protocol (<code>tests/capturar-telas.mjs</code>); evolução: Cypress ou Playwright</td><td>Percorre os fluxos e gera as evidências da seção 6</td></tr>
+    <tr><td>Responsividade</td><td>Emulação de dispositivos do Chrome DevTools; aparelhos reais Android e iOS</td><td>Matriz da seção 7.4</td></tr>
+    <tr><td>Acessibilidade e desempenho</td><td>Lighthouse, axe DevTools, leitor de tela NVDA/TalkBack</td><td>WCAG 2.2 AA e Core Web Vitals</td></tr>
+    <tr><td>Carga (pico)</td><td>k6 ou JMeter contra a API de pedidos em homologação</td><td>Seção 7.6</td></tr>
+    <tr><td>Segurança</td><td>OWASP ZAP (varredura passiva) e revisão de código</td><td>XSS, cabeçalhos, exposição de dados</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7-2">7.2 Cenários de teste da interface</h2>
+<p>O Quadro 11 tem 22 cenários, positivos (P) e negativos (N), com a entrada e o resultado esperado. Executei todos no protótipo e anotei o resultado na coluna "Res.".</p>
+<table>
+  <caption>Quadro 11 – Cenários de teste funcionais, de integração e de privacidade</caption>
+  <thead><tr><th style="width:6%">ID</th><th style="width:4%">T</th><th style="width:20%">Cenário</th><th style="width:30%">Entrada / passos</th><th>Saída esperada</th><th style="width:7%">Res.</th></tr></thead>
+  <tbody>
+    <tr><td>CT01</td><td>P</td><td>Cardápio por unidade</td><td>Escolher “Recife - Boa Vista” e abrir o cardápio</td><td>Itens com preço local; “Caldo de cana” disponível; juninos com “Volta na temporada junina”.</td><td>Passou</td></tr>
+    <tr><td>CT02</td><td>N</td><td>Item que a unidade não faz</td><td>Escolher “São Paulo - Paulista” e procurar “Tapioca de carne de sol”</td><td>Item desabilitado com motivo “Só em unidades com cozinha completa”; não abre detalhe.</td><td>Passou</td></tr>
+    <tr><td>CT03</td><td>N</td><td>Quantidade acima do estoque</td><td>Salvador: adicionar 5 “Tapioca de frango” (estoque 4)</td><td>Mensagem “Só temos 4 unidade(s) deste item nesta loja agora.”; sacola não excede 4.</td><td>Passou</td></tr>
+    <tr><td>CT04</td><td>P</td><td>Troca de unidade com sacola cheia</td><td>Com itens na sacola, escolher outra unidade</td><td>Confirmação “Trocar de unidade esvazia a sacola…”; ao confirmar, sacola vazia e novo cardápio.</td><td>Passou</td></tr>
+    <tr><td>CT05</td><td>P</td><td>Login válido</td><td>maria@exemplo.com / Raizes2026</td><td>Saudação “Olá, Maria”; nível Broto aplicado na sacola (5%).</td><td>Passou</td></tr>
+    <tr><td>CT06</td><td>N</td><td>Login inválido e bloqueio</td><td>Senha errada 6 vezes seguidas</td><td>Da 1ª à 5ª: “E-mail ou senha incorretos.”; a partir da 6ª, “Muitas tentativas. Aguarde 1 minuto e tente de novo.”, mesmo com a senha certa.</td><td>Passou</td></tr>
+    <tr><td>CT07</td><td>N</td><td>Cadastro com dados inválidos</td><td>Nome “Jo”, e-mail “joao@”, celular “8199”, senha “abc”, nascimento 2020, termos desmarcados</td><td>Seis mensagens por campo (nome e sobrenome; e-mail válido; celular com DDD; 8 caracteres; idade mínima; aceite dos termos); foco no primeiro erro; conta não criada.</td><td>Passou</td></tr>
+    <tr><td>CT08</td><td>N</td><td>Cadastro com e-mail já existente</td><td>Cadastrar maria@exemplo.com</td><td>“Já existe uma conta com este e-mail. Entre ou recupere a senha.”</td><td>Passou</td></tr>
+    <tr><td>CT09</td><td>N</td><td>Cupom inexistente</td><td>Cupom “XYZ”</td><td>“O cupom XYZ não existe. Confira as letras ou veja as promoções ativas.”; total inalterado.</td><td>Passou</td></tr>
+    <tr><td>CT10</td><td>P</td><td>Cupom válido</td><td>2 cafés passados + cupom “cafedobro” (minúsculas)</td><td>Cupom normalizado para CAFEDOBRO; desconto de R$ 5,50 no resumo.</td><td>Passou</td></tr>
+    <tr><td>CT11</td><td>N</td><td>Cupom fora do canal</td><td>RAIZES10 no totem</td><td>“Este cupom não vale neste canal de atendimento.”</td><td>Passou</td></tr>
+    <tr><td>CT12</td><td>P</td><td>Pagamento aprovado</td><td>PIX, resultado simulado “Aprovar”</td><td>Indicador de processamento; redirecionamento para status RECEBIDO com senha; pedido na fila da cozinha; pontos creditados.</td><td>Passou</td></tr>
+    <tr><td>CT13</td><td>N</td><td>Pagamento recusado</td><td>Crédito, resultado “Recusar”</td><td>Alerta “Pagamento recusado… Nenhum valor foi cobrado.”; opções tentar de novo, trocar forma, cancelar; pedido fora da cozinha.</td><td>Passou</td></tr>
+    <tr><td>CT14</td><td>N</td><td>Provedor sem resposta</td><td>Resultado “Sem resposta (falha de rede)”</td><td>Após 6 s, “O provedor demorou a responder… para não cobrar duas vezes”; consulta encontra o pagamento e segue para RECEBIDO com uma única transação.</td><td>Passou</td></tr>
+    <tr><td>CT15</td><td>P</td><td>Fluxo multicanal</td><td>Pagar no app; na aba da cozinha, “Começar preparo” e “Marcar como pronto”; no balcão, entregar pela senha</td><td>Status do cliente muda sem recarregar: Em preparo → Pronto → Retirado.</td><td>Passou</td></tr>
+    <tr><td>CT16</td><td>N</td><td>Entrega com senha de pedido não pronto</td><td>Balcão, senha de pedido em preparo</td><td>“O pedido A044 ainda não está pronto (…)”; status inalterado.</td><td>Passou</td></tr>
+    <tr><td>CT17</td><td>N</td><td>Cancelamento sem motivo</td><td>Balcão, Cancelar sem selecionar motivo</td><td>“Escolha o motivo do cancelamento.”; com motivo, pedido cancelado e registro na auditoria.</td><td>Passou</td></tr>
+    <tr><td>CT18</td><td>P</td><td>Consentimento granular (LGPD)</td><td>Cadastro só com “Programa de fidelidade”; abrir Central de privacidade</td><td>Apenas fidelidade marcada; histórico com data/hora; promoção “MEUDIA” não aparece em Promoções, com aviso para autorizar.</td><td>Passou</td></tr>
+    <tr><td>CT19</td><td>N</td><td>Cupom segmentado sem consentimento</td><td>Sem consentimento de personalização, aplicar MEUDIA</td><td>“Para usar este cupom, autorize ofertas personalizadas e informe a data de nascimento na Central de privacidade.”</td><td>Passou</td></tr>
+    <tr><td>CT20</td><td>P</td><td>Portabilidade e exclusão</td><td>“Baixar meus dados”; depois “Excluir minha conta” digitando EXCLUIR</td><td>Arquivo JSON sem senha; conta excluída, sessão encerrada, pedidos anonimizados, auditoria registrada. Sem digitar EXCLUIR: “Digite EXCLUIR para confirmar.”</td><td>Passou</td></tr>
+    <tr><td>CT21</td><td>P</td><td>Minimização na equipe</td><td>Balcão, identificar cliente pelo celular (81) 98877-1234</td><td>Exibe “Maria, final 1234”; auditoria registra o acesso.</td><td>Passou</td></tr>
+    <tr><td>CT22</td><td>P</td><td>Limpeza do totem</td><td>Totem com itens, sem tocar por 90 s</td><td>Aviso com contagem aos 60 s; aos 90 s volta ao início com sacola e identificação apagadas.</td><td>Passou</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7-3">7.3 Testes automatizados</h2>
+<p>Escrevi 18 testes automáticos para as regras de negócio (UT01 a UT16 e IT01 a IT02). Eles testam, entre outras coisas, se a loja pequena esconde os pratos que não faz, o preço por região, o estoque, os produtos de São João, os cupons, os níveis de fidelidade, as validações dos formulários, os estados do pedido e se o pagamento repetido não cobra duas vezes. A Figura 18 mostra todos passando.</p>
+<figure>
+  <figcaption>Figura 18 – Execução dos testes automatizados</figcaption>
+  <img src="img/25-testes-automatizados.png" style="max-height:13cm">
+  <div class="fonte">Fonte: o autor (2026).</div>
+</figure>
+
+<h2 id="s7-4">7.4 Validação de responsividade</h2>
+<table>
+  <caption>Quadro 12 – Matriz de responsividade</caption>
+  <thead><tr><th>Largura / dispositivo</th><th>Verificações</th><th style="width:10%">Res.</th></tr></thead>
+  <tbody>
+    <tr><td>360–414 px (celulares)</td><td>Navegação inferior fixa; produtos em 1 coluna; modais como folha inferior; abas de categoria roláveis; nenhum texto cortado; sem rolagem horizontal.</td><td>Passou</td></tr>
+    <tr><td>640–959 px (tablets)</td><td>Produtos em 2 colunas; modal centralizado; banner de cookies no canto.</td><td>Passou</td></tr>
+    <tr><td>≥ 960 px (computador)</td><td>Menu no cabeçalho; 3 colunas; resumo da sacola fixo ao lado; cozinha em 3 colunas.</td><td>Passou</td></tr>
+    <tr><td>1280 × 800 (totem)</td><td>Botões de 64 px; grade por toque; barra inferior com total e ação.</td><td>Passou</td></tr>
+    <tr><td>Zoom 200% e fonte grande</td><td>Conteúdo reflui sem sobreposição (WCAG 1.4.4 e 1.4.10).</td><td>Passou</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7-5">7.5 Testes de usabilidade e acessibilidade</h2>
+<p>Para o teste de usabilidade, a ideia é chamar cinco pessoas de cada perfil (clientes que já compram, clientes novos e atendentes) e pedir que falem em voz alta o que estão pensando enquanto fazem estas tarefas:</p>
+<ol>
+  <li>pedir um café da manhã para retirar na unidade mais perto e pagar com PIX;</li>
+  <li>usar os pontos para ganhar um café;</li>
+  <li>descobrir quais dados a Raízes tem sobre você e desligar as ofertas por e-mail;</li>
+  <li>no totem, fazer um pedido e pagar no caixa;</li>
+  <li>no balcão, entregar o pedido da senha chamada.</li>
+</ol>
+<p>Vou medir quantos conseguem terminar (meta de 90%), o tempo da primeira tarefa (até 3 minutos), os erros e a nota do questionário SUS (meta de 75). Os problemas encontrados serão analisados com as heurísticas de Nielsen. Na acessibilidade, vou conferir se dá para usar tudo pelo teclado, se o foco aparece, se o leitor de tela anuncia as mudanças de status e se o contraste das cores é suficiente.</p>
+
+<h2 id="s7-6">7.6 Desempenho e horários de pico</h2>
+<p>No horário de pico o maior risco é a fila: muitos pedidos ao mesmo tempo e o provedor de pagamento demorando para responder. Nas telas, tentei diminuir esse risco com um código leve (cerca de 48 KB compactados), mensagens de "carregando", tempo limite no pagamento, consulta quando o provedor não responde e o bloqueio de pagamento repetido. Na homologação, pretendo rodar o Lighthouse (meta de nota 90 no celular), um teste de carga com o k6 simulando 300 pedidos por minuto em uma unidade durante 15 minutos (meta de 95% das respostas abaixo de 800 ms e menos de 0,5% de erros) e um teste desligando o provedor de pagamento, para conferir se nenhum pedido fica travado sem opção para o cliente.</p>
+
+<!-- ================= 8 CONCLUSÃO ================= -->
+<h1 id="s8">8 Conclusão</h1>
+<p>A maior dificuldade do projeto foi fazer os seis tipos de tela (aplicativo, site, totem, balcão, cozinha e gerência) funcionarem juntos. A solução que encontrei foi colocar todas as regras num arquivo só, usado por todas as telas. Assim, um pedido feito em qualquer canal passa pelos mesmos estados. Esse arquivo também mostra o que o back-end vai precisar validar, porque o servidor tem que conferir as mesmas regras.</p>
+<p>Também aprendi bastante com o pagamento externo. No começo eu só tinha pensado nos casos de aprovado e recusado. Pesquisando, vi que o provedor pode simplesmente não responder e que, se o cliente tentar de novo, ele pode ser cobrado duas vezes. Por isso usei a chave de idempotência e a consulta do pagamento. Com a LGPD foi parecido: em vez de deixar só um texto no rodapé, fui pensando em cada formulário quais dados eram realmente necessários, e isso acabou deixando as telas mais simples.</p>
+<p>Os testes automáticos e os cenários escritos me ajudaram a achar erros enquanto programava, e o script que tira os prints sozinho facilitou refazer as evidências a cada mudança. Para uma próxima versão, eu faria: uma API de verdade com atualização do status por WebSocket; transformar o aplicativo em PWA para o cardápio abrir sem internet; login da equipe com perfis; integração com um provedor de pagamento real em modo de teste; e os testes de usabilidade e de carga com usuários reais.</p>
+
+<!-- ================= REFERÊNCIAS ================= -->
+<h1 id="ref" class="centro">Referências</h1>
+<div class="ref">
+<p>BRASIL. <b>Lei nº 13.709, de 14 de agosto de 2018</b>. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 30 nov. 2026.</p>
+<p>AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). <b>Guia orientativo: cookies e proteção de dados pessoais</b>. Brasília, DF: ANPD, 2022. Disponível em: https://www.gov.br/anpd. Acesso em: 30 nov. 2026.</p>
+<p>FOWLER, Martin. <b>UML essencial</b>: um breve guia para a linguagem-padrão de modelagem de objetos. 3. ed. Porto Alegre: Bookman, 2005.</p>
+<p>KRUG, Steve. <b>Não me faça pensar</b>: uma abordagem de bom senso à usabilidade web e mobile. Rio de Janeiro: Alta Books, 2014.</p>
+<p>MDN WEB DOCS. <b>JavaScript modules</b>. Mozilla, 2026. Disponível em: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules. Acesso em: 30 nov. 2026.</p>
+<p>NIELSEN, Jakob. <b>10 usability heuristics for user interface design</b>. Nielsen Norman Group, 2024. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. Acesso em: 30 nov. 2026.</p>
+<p>OWASP FOUNDATION. <b>OWASP Top 10</b>. 2021. Disponível em: https://owasp.org/www-project-top-ten/. Acesso em: 30 nov. 2026.</p>
+<p>PRESSMAN, Roger S.; MAXIM, Bruce R. <b>Engenharia de software</b>: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021.</p>
+<p>SOMMERVILLE, Ian. <b>Engenharia de software</b>. 10. ed. São Paulo: Pearson, 2019.</p>
+<p>STRIPE. <b>Idempotent requests</b>. Documentação da API, 2026. Disponível em: https://docs.stripe.com/api/idempotent_requests. Acesso em: 30 nov. 2026.</p>
+<p>W3C. <b>Web Content Accessibility Guidelines (WCAG) 2.2</b>. 2023. Disponível em: https://www.w3.org/TR/WCAG22/. Acesso em: 30 nov. 2026.</p>
+<p>WEB.DEV. <b>Web Vitals</b>. Google, 2026. Disponível em: https://web.dev/articles/vitals. Acesso em: 30 nov. 2026.</p>
+<p>WROBLEWSKI, Luke. <b>Mobile first</b>. New York: A Book Apart, 2011.</p>
+</div>
+
+</body>
+</html>

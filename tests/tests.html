@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes automatizados</title>
+<style>
+  :root { --ok: #2C6E49; --erro: #C2371E; --texto: #1B1D2A; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px 16px; color: var(--texto); background: #fff; max-width: 980px; margin-inline: auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .ok { color: var(--ok); font-weight: 700; } .falha { color: var(--erro); font-weight: 700; }
+  #resumo { font-size: 1.1rem; font-weight: 700; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Testes automatizados das regras de negócio</h1>
+<p>Executa no navegador, sem dependências. Cobre cardápio por unidade, cupons, fidelidade, totais, validações e a máquina de estados do pedido.</p>
+<div id="resumo">Executando…</div>
+<table><thead><tr><th>ID</th><th>Caso</th><th>Resultado</th><th>Detalhe</th></tr></thead><tbody id="saida"></tbody></table>
+<script type="module">
+import * as D from '../js/domain.js';
+import { solicitarPagamento } from '../js/payment.js';
+
+const casos = [];
+const t = (id, nome, fn) => casos.push({ id, nome, fn });
+const igual = (a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`esperado ${JSON.stringify(b)}, obtido ${JSON.stringify(a)}`); };
+const ctx = { junino: false, estoque: { 'ssa-pituba': { 'doc-rolo': 0 } }, desativados: {} };
+
+t('UT01', 'Unidade reduzida não oferece prato de cozinha completa', () => {
+  const p = D.cardapio('sp-paulista', ctx).find((x) => x.id === 'tap-carnesol');
+  igual(p.situacao, { ok: false, motivo: 'Só em unidades com cozinha completa' });
+});
+t('UT02', 'Preço regional aplica o fator da unidade (SP +12%)', () => {
+  igual(D.cardapio('sp-paulista', ctx).find((x) => x.id === 'tap-queijo').precoUnidade, 16.69);
+});
+t('UT03', 'Item esgotado aparece como indisponível na unidade', () => {
+  igual(D.cardapio('ssa-pituba', ctx).find((x) => x.id === 'doc-rolo').situacao.motivo, 'Esgotado nesta unidade');
+});
+t('UT04', 'Junino fica indisponível fora da temporada e disponível dentro', () => {
+  igual(D.cardapio('rec-boavista', ctx).find((x) => x.id === 'jun-canjica').situacao.ok, false);
+  igual(D.cardapio('rec-boavista', { ...ctx, junino: true }).find((x) => x.id === 'jun-canjica').situacao.ok, true);
+});
+t('UT05', 'Cupom inexistente retorna mensagem clara', () => {
+  const r = D.aplicarCupom('xpto', [], 'rec-boavista', { canal: 'app' });
+  igual(r.ok, false); if (!r.erro.includes('XPTO')) throw new Error(r.erro);
+});
+t('UT06', 'CAFEDOBRO: 2 cafés = desconto de 1 café', () => {
+  igual(D.aplicarCupom('CAFEDOBRO', [{ produtoId: 'beb-cafe', qtd: 2 }], 'rec-boavista', { canal: 'totem' }).desconto, 5.5);
+});
+t('UT07', 'RAIZES10 exige login e vale só no primeiro pedido', () => {
+  igual(D.aplicarCupom('RAIZES10', [{ produtoId: 'tap-queijo', qtd: 1 }], 'rec-boavista', { canal: 'app' }).ok, false);
+  igual(D.aplicarCupom('RAIZES10', [{ produtoId: 'tap-queijo', qtd: 1 }], 'rec-boavista', { canal: 'app', usuario: {}, pedidosPagos: 1 }).ok, false);
+  igual(D.aplicarCupom('RAIZES10', [{ produtoId: 'tap-queijo', qtd: 1 }], 'rec-boavista', { canal: 'app', usuario: {}, pedidosPagos: 0 }).desconto, 1.49);
+});
+t('UT08', 'RAIZES10 não vale no totem (canal)', () => {
+  igual(D.aplicarCupom('RAIZES10', [{ produtoId: 'tap-queijo', qtd: 1 }], 'rec-boavista', { canal: 'totem', usuario: {}, pedidosPagos: 0 }).ok, false);
+});
+t('UT09', 'Cupom de aniversário exige consentimento de personalização (LGPD)', () => {
+  const r = D.aplicarCupom('MEUDIA', [{ produtoId: 'doc-macaxeira', qtd: 1 }], 'rec-boavista', { canal: 'app', usuario: { nascimento: '1990-11-12' }, consentimentos: { perfil: false }, hoje: new Date('2026-11-30') });
+  igual(r.ok, false); if (!r.erro.includes('autorize')) throw new Error(r.erro);
+  igual(D.aplicarCupom('MEUDIA', [{ produtoId: 'doc-macaxeira', qtd: 1 }], 'rec-boavista', { canal: 'app', usuario: { nascimento: '1990-11-12' }, consentimentos: { perfil: true }, hoje: new Date('2026-11-30') }).ok, true);
+});
+t('UT10', 'Nível por pontos acumulados e desconto progressivo', () => {
+  igual(D.nivelPorPontos(0).id, 'semente'); igual(D.nivelPorPontos(250).id, 'broto'); igual(D.nivelPorPontos(600).id, 'raiz');
+  const tt = D.totais([{ produtoId: 'cus-charque', qtd: 2 }], 'rec-boavista', { nivel: D.nivelPorPontos(700) });
+  igual([tt.subtotal, tt.dNivel, tt.total, tt.pontos], [49.8, 4.98, 44.82, 44]);
+});
+t('UT11', 'Total nunca fica negativo', () => {
+  const tt = D.totais([{ produtoId: 'beb-cafe', qtd: 1 }], 'rec-boavista', { cupom: { desconto: 50 } });
+  igual(tt.total, 0);
+});
+t('UT12', 'Validação de e-mail, senha e celular', () => {
+  igual(D.validar.email('ana@ex.com'), null); igual(typeof D.validar.email('ana@'), 'string');
+  igual(D.validar.senha('abcdefgh'), 'Use letras e números na senha.'); igual(D.validar.senha('abc12345'), null);
+  igual(D.validar.telefone('(81) 98877-1234'), null); igual(typeof D.validar.telefone('8199'), 'string');
+});
+t('UT13', 'Nascimento: opcional, sem datas futuras e mínimo de 13 anos', () => {
+  const hoje = new Date('2026-11-30');
+  igual(D.validar.nascimento('', hoje), null);
+  igual(D.validar.nascimento('2027-01-01', hoje), 'A data de nascimento não pode estar no futuro.');
+  igual(typeof D.validar.nascimento('2020-01-01', hoje), 'string');
+  igual(D.validar.nascimento('1990-05-10', hoje), null);
+});
+t('UT14', 'Máquina de estados bloqueia transição inválida', () => {
+  igual(D.podeTransitar('AGUARDANDO_PAGAMENTO', 'EM_PREPARO'), false);
+  igual(D.podeTransitar('RECEBIDO', 'EM_PREPARO'), true);
+  igual(D.podeTransitar('ENTREGUE', 'CANCELADO'), false);
+});
+t('UT15', 'Minimização: equipe vê só primeiro nome e final do celular', () => {
+  igual(D.mascararPessoa('Maria do Socorro Lima', '(81) 98877-1234'), 'Maria, final 1234');
+});
+t('UT16', 'Máscara de celular', () => { igual(D.mascararTelefone('81988771234'), '(81) 98877-1234'); });
+t('IT01', 'Provedor: mesma chave de idempotência não cobra duas vezes', async () => {
+  const chave = 'teste-' + Date.now();
+  const a = await solicitarPagamento({ chaveIdempotencia: chave, valor: 10, metodo: 'pix', cenario: 'aprovar' });
+  const b = await solicitarPagamento({ chaveIdempotencia: chave, valor: 10, metodo: 'pix', cenario: 'aprovar' });
+  igual(a.status, 'aprovado'); igual(b.transacao, a.transacao);
+});
+t('IT02', 'Provedor: recusa devolve motivo legível', async () => {
+  const r = await solicitarPagamento({ chaveIdempotencia: 'rec-' + Date.now(), valor: 10, metodo: 'credito', cenario: 'recusar' });
+  igual(r.status, 'recusado'); if (!r.motivo) throw new Error('sem motivo');
+});
+
+const saida = document.getElementById('saida');
+let ok = 0;
+for (const c of casos) {
+  let res = 'Passou', det = '';
+  try { await c.fn(); ok++; } catch (e) { res = 'Falhou'; det = e.message; }
+  saida.insertAdjacentHTML('beforeend', `<tr><td>${c.id}</td><td>${c.nome}</td><td class="${res === 'Passou' ? 'ok' : 'falha'}">${res}</td><td>${det}</td></tr>`);
+}
+document.getElementById('resumo').textContent = `${ok} de ${casos.length} testes passaram - ${new Date().toLocaleString('pt-BR')}`;
+document.getElementById('resumo').className = ok === casos.length ? 'ok' : 'falha';
+</script>
+</body>
+</html>
