@@ -205,7 +205,7 @@ def jornada():
     caixa("checkout", c(3), 240, "Checkout do provedor\n(dados do cartão não\npassam pela Raízes)", 220, 76, "ext")
     caixa("resp", c(3), 380, "Resposta do\nprovedor?", 170, 96, "decisao")
     caixa("recusa", c(3), 520, "Pagamento recusado:\ntentar de novo, trocar\nforma ou cancelar", 220, 76, "erro")
-    caixa("concilia", c(3), 650, "Sem resposta (timeout):\nconsulta pela chave de\nidempotência", 220, 76, "erro")
+    caixa("concilia", c(3), 650, "Sem resposta:\nconfere com o provedor\nse o pagamento passou", 220, 76, "erro")
     caixa("aprov", c(3), 790, "Aprovado: registra\ntransação e pontos", 210, 60)
 
     caixa("receb", c(4), 380, "RECEBIDO\nentra na fila da cozinha", 210, 58, "estado")
@@ -550,7 +550,7 @@ if __name__ == "__main__":
     casos_de_uso()
     jornada()
     estados()
-    sequencia()
+    # sequencia()  (fora do documento)
     wireframes_mobile()
     wireframes_desktop()
     wireframes_lgpd()
